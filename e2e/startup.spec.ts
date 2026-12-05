@@ -112,14 +112,6 @@ test("the launcher loads its code at start, and Automation's only when it is vis
   expect(scripts().filter((u) => !before.has(u)).length).toBeGreaterThan(0);
 });
 
-test("What's new loads its notes when it opens", async ({ page }) => {
-  const scripts = watchScripts(page);
-  await openApp(page);
-  const before = new Set(scripts());
-  await page.getByRole("button", { name: /ShardBrowser v\d/ }).click();
-  await expect(page.getByRole("dialog", { name: /What’s new/ })).toBeVisible();
-  expect(scripts().filter((u) => !before.has(u)).length).toBeGreaterThan(0);
-});
 
 test("the Chinese and Russian words are chunks of their own, not loaded by an English start", async ({ page }) => {
   for (const lang of ["zh", "ru"]) expect(readdirSync("dist-mock/assets").some((f) => new RegExp(`^${lang}-[\\w-]+\\.js$`).test(f)), lang).toBe(true);

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from "react";
+﻿import { useCallback, useEffect, useMemo } from "react";
 import { Badge, Button, DataList, EmptyState, Tooltip } from "@proxyshard/shardx-ui-kit";
 import { HeaderMenu, PageBody, PageHeader } from "../../widgets/PageHeader";
 import { TrashBulkBar } from "../../widgets/TrashBulkBar";
@@ -17,7 +17,6 @@ import { useListLayout, type ListColumnDef } from "../../shared/ui/listHeader";
 import { t, useT } from "../../shared/i18n";
 import { useScrollMemory } from "../../shared/model/scrollMemory";
 import { refocusPageFilter } from "../../shared/lib/focus";
-import { showMeAround } from "../../features/tour";
 import { useInTeam } from "../../entities/space";
 import { TeamTrashPage } from "./team";
 
@@ -162,9 +161,8 @@ function PersonalTrashPage() {
     <>
       <PageHeader
         title={t("trash.title")}
-        titleTour="trash-title"
         count={!loading && status === "ready" && items.length > 0 ? (search.trim() ? { shown: shown.length, total: items.length } : items.length) : undefined}
-        help={{ title: t("pageHelp.trash.title"), body: t("pageHelp.trash.body"), onTour: () => showMeAround("trash") }}
+        help={{ title: t("pageHelp.trash.title"), body: t("pageHelp.trash.body") }}
         // An empty Trash has no header controls (owner): no search, no menu.
         filter={!loading && status === "ready" && items.length === 0 ? undefined : { value: search, onChange: setSearch }}
         actions={items.length > 0 && (
@@ -172,7 +170,7 @@ function PersonalTrashPage() {
           <HeaderMenu items={[
             { label: t("trash.restoreAll"), icon: <RestoreIcon className="size-3.5" />, onSelect: () => void useTrash.getState().restoreMany(useTrash.getState().items) },
             { type: "separator" },
-            // Empty Trash… is the registry's (one name per command, E8).
+            // Empty Trashâ€¦ is the registry's (one name per command, E8).
             ...menuItemsFor("pageMenu", "trash", { ids: [] }),
           ]} />
         )}
@@ -222,7 +220,7 @@ function PersonalTrashPage() {
                 {t("trash.restore")}
               </Button>
             )}
-            // The registry's row menu (F25b): Restore, then Delete for good…
+            // The registry's row menu (F25b): Restore, then Delete for goodâ€¦
             // with its key; the row alone, as the menu's heading names it.
             menuItems={(e) => menuItemsFor("rowMenu", "trash", { ids: [e.id] })}
             bottomInset={endRoom}

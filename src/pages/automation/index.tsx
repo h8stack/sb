@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { Badge, Button, Card, Tooltip } from "@proxyshard/shardx-ui-kit";
 import { PageBody, PageHeader } from "../../widgets/PageHeader";
 import { AddIcon, UploadIcon } from "../../shared/icons";
@@ -16,7 +16,6 @@ import { exportProject, reviewBeforeRun, startProjectRun } from "../../features/
 import { ModulesDialog, useModulesAwaiting } from "../../features/automation-modules";
 import { useT } from "../../shared/i18n";
 import { ReviewDialog, markReviewed, markUnreviewed, reviewLines, type ReviewLine } from "../../features/automation-review";
-import { showMeAround } from "../../features/tour";
 
 const BUNDLE_MAX_BYTES = 20 * MB;
 
@@ -159,7 +158,7 @@ export function AutomationPage() {
       <PageHeader
         title={t("automation.title")}
         count={loading || status !== "ready" ? undefined : projects.length}
-        help={{ title: t("pageHelp.automation.title"), body: t("pageHelp.automation.body"), onTour: () => showMeAround("automation") }}
+        help={{ title: t("pageHelp.automation.title"), body: t("pageHelp.automation.body") }}
         after={awaiting.count > 0 ? (
           // Gives way before the title does (the header's own rule: the title
           // is the last to truncate): its words cut short at 960 px, not the page's name.

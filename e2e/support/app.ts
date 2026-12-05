@@ -3,7 +3,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 /** Every page of the new UI. Same values as SECTIONS in src/shared/types,
  *  less the Team page: it opens from the space menu, inside a team only (team-admin.spec.ts). */
 export const SECTIONS = [
-  "profiles", "proxies", "proxyshard", "automation",
+  "profiles", "proxies", "automation",
   "fingerprints", "extensions", "bookmarks",
   "trash", "settings",
 ] as const;
@@ -17,13 +17,9 @@ export const NOW = new Date("2026-09-01T12:00:00Z");
 /** `hash` addresses a satellite window, e.g. "#/?fleet=1". */
 /** `idle: false` returns before the mock settles (to see a page loading). */
 /** `askDirect: true` keeps the "Start without a proxy?" question on (it is off for every other test). */
-/** `onboarding: "fresh"` seeds nothing: a first install, which meets the welcome, the tour offer and
- *  the page tips. Every other test starts with all three finished, so none of them covers a spec's page. */
+/** `onboarding: "fresh"` seeds nothing: a first install. Every other test
+ *  starts with the checklist decided by the list, so none of them covers a spec's page. */
 type OpenOptions = { path?: string; hash?: string; section?: string; theme?: Theme; idle?: boolean; askDirect?: boolean; onboarding?: "done" | "fresh" };
-
-/** The version the mock backend reports (`plugin:app|version` in src/dev/mock/handlers.ts): seeded as
- *  the What's new version already seen, so a test is neither a first install nor an update. */
-const MOCK_VERSION = "2.0.3";
 
 /**
  * Opens the app on the mock backend with seeded data, a fixed clock, English,
@@ -36,24 +32,20 @@ export async function openApp(
   { path = "/", hash = "", section = "profiles", theme = "dark", idle = true, askDirect = false, onboarding = "done" }: OpenOptions = {},
 ) {
   await page.clock.setFixedTime(NOW);
-  await page.addInitScript(({ theme, askDirect, onboarding, version }) => {
+  await page.addInitScript(({ theme, askDirect, onboarding }) => {
     const init = (key: string, value: string) => {
       if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
     };
     init("shardx-ui-kit-theme", theme);
     init("shardx.lang", "en");
-    init("shardx-star-prompt", "done");
     // Most tests start Sandbox (no proxy) while proxies exist: the O9a
     // question would stop them. The tests of that question turn it back on.
     if (!askDirect) init("shardx.confirmDirectStart", "off");
-    // The welcome, the tour offer and the page tips are finished, as on a
-    // computer that has used the app: none covers a test's page. `state` is
-    // left to the first loaded list, as ever (the Get started checklist).
+    // The checklist is left to the first loaded list, as ever.
     if (onboarding === "done") {
-      init("shardx.onboarding", JSON.stringify({ version: 2, state: "unknown", proxySkipped: false, welcomeDone: true, tour: "done", pagesSeen: [], tipsOff: true }));
-      init("shardx-patchlog-seen-version", version);
+      init("shardx.onboarding", JSON.stringify({ version: 2, state: "unknown", proxySkipped: false }));
     }
-  }, { theme, askDirect, onboarding, version: MOCK_VERSION });
+  }, { theme, askDirect, onboarding });
   await page.goto(`${path}?mock=reset&section=${section}${hash}`);
   await expect
     .poll(() => page.evaluate(() => "__shardxMock" in window), {

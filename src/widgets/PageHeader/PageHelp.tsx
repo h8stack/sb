@@ -1,16 +1,13 @@
 import { useRef, useState } from "react";
-import { Button, IconButton, Popover } from "@proxyshard/shardx-ui-kit";
+import { IconButton, Popover } from "@proxyshard/shardx-ui-kit";
 import { InfoIcon } from "../../shared/icons";
 import { useT } from "../../shared/i18n";
 
-/** What a page's (i) button says: a title, two or three sentences on what the
- *  page is for and what you do there, and (once Part 3's tour exists) the tour
- *  that walks through it. */
+/** What a page's (i) button says: a title and two or three sentences on what
+ *  the page is for and what you do there. */
 export type PageHelp = {
   title: string;
   body: string;
-  /** Shows a "Show me around" button; the page that has a tour passes it. */
-  onTour?: () => void;
 };
 
 /// The (i) beside a page's title (clarity fixes, item 7). A click, Enter or
@@ -49,17 +46,6 @@ export function PageHelpButton({ help }: { help: PageHelp }) {
       >
         <h2 className="m-0 text-section-title text-text-strong-950">{help.title}</h2>
         <p className="m-0 text-body text-text-sub-600">{help.body}</p>
-        {help.onTour && (
-          <Button
-            variant="neutral"
-            mode="stroke"
-            size="xsmall"
-            className="mt-1"
-            onClick={() => { setOpen(false); help.onTour?.(); }}
-          >
-            {t("pageHelp.tour")}
-          </Button>
-        )}
       </Popover>
     </>
   );

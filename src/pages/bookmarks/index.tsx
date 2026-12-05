@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, DataList, DialogModal, EmptyState, IconButton, SegmentControl, Tooltip, useLatched } from "@proxyshard/shardx-ui-kit";
 import { PageBody, PageHeader } from "../../widgets/PageHeader";
 import { BookmarkBulkBar } from "../../widgets/BookmarkBulkBar";
@@ -23,7 +23,6 @@ import { useScrollMemory } from "../../shared/model/scrollMemory";
 import { refocusPageFilter } from "../../shared/lib/focus";
 import { useDialogLife } from "../../shared/lib/useDialogLife";
 import { capOf, command, labelOf, runCommand } from "../../features/commands";
-import { showMeAround } from "../../features/tour";
 import { ImportBookmarksDialog } from "../../features/import-bookmarks";
 
 type BookmarkColumn = "name" | "address" | "path" | "shows";
@@ -181,7 +180,7 @@ export function BookmarksPage() {
   // so the columns measure again only when a word changes.
   const lang = useLang((s) => s.lang);
   const showsIn = useCallback((b: Bookmark) => {
-    // The language's words, by a literal t("…") so check:i18n sees the keys.
+    // The language's words, by a literal t("â€¦") so check:i18n sees the keys.
     const t = (key: string, vars: Record<string, string | number>) => translate(lang, key, vars);
     if (!b.folder) return t("bookmarks.everyProfileCount", { n: profiles.length });
     const n = profiles.filter((p) => p.folder === b.folder).length;
@@ -282,7 +281,7 @@ export function BookmarksPage() {
       <PageHeader
         title={t("bookmarks.heading")}
         count={!loading && status === "ready" && !empty ? shown.length : undefined}
-        help={{ title: t("pageHelp.bookmarks.title"), body: t("pageHelp.bookmarks.body"), onTour: () => showMeAround("bookmarks") }}
+        help={{ title: t("pageHelp.bookmarks.title"), body: t("pageHelp.bookmarks.body") }}
         filter={empty ? undefined : { value: search, onChange: setSearch }}
         actions={
           <>

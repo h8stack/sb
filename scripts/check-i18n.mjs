@@ -4,7 +4,7 @@
 // The allow-list at the bottom is for text that is the same in every language:
 // product names, protocol names, the endonyms in the language picker.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { COMMAND_KEYS, allowed, copyProblems, noteTexts, staleAllow } from "./lib/copy-rules.mjs";
+import { COMMAND_KEYS, allowed, copyProblems, staleAllow } from "./lib/copy-rules.mjs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -129,9 +129,7 @@ for (const [name, dict] of [["en", en], ["zh", zh], ["ru", ru]]) {
 // may only shrink: a line that no longer breaks its rule must be deleted.
 const ALLOW = join(ROOT, "scripts/copy-rules.allow.json");
 const allow = existsSync(ALLOW) ? JSON.parse(readFileSync(ALLOW, "utf8")) : {};
-const PATCHLOG = join(SRC, "widgets/WhatsNewDialog/patchlog.json");
-const notes = existsSync(PATCHLOG) ? noteTexts(JSON.parse(readFileSync(PATCHLOG, "utf8"))) : [];
-const copy = copyProblems({ en, zh, ru, notes });
+const copy = copyProblems({ en, zh, ru, notes: [] });
 for (const p of copy) if (!allowed(allow, p)) problems.push(["copy", p.where, `${p.rule}: ${p.message}`]);
 for (const s of staleAllow(allow, copy)) problems.push(["scripts/copy-rules.allow.json", s.rule, `${s.where} no longer breaks this rule: delete the line`]);
 // A command-label key the list still names must exist: delete it when its label goes.

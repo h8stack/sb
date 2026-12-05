@@ -11,7 +11,6 @@ const info = (page: Page) => page.locator("main header").getByRole("button", { n
 const HELP: Record<(typeof SECTIONS)[number], { title: string; body: RegExp }> = {
   profiles: { title: "About profiles", body: /one browser identity/ },
   proxies: { title: "About proxies", body: /address a profile connects through/ },
-  proxyshard: { title: "About ShardX", body: /proxy service/ },
   automation: { title: "About automation", body: /runs a list of steps/ },
   fingerprints: { title: "About the fingerprint library", body: /hardware identity/ },
   extensions: { title: "About extensions", body: /turn it on for each profile in its details panel/ },
@@ -74,14 +73,13 @@ test("a press outside closes the help", async ({ page }) => {
   await expect(help).toHaveCount(0);
 });
 
-test("every page's help ends with Show me around, its one button", async ({ page }) => {
+test("page help has no tour button", async ({ page }) => {
   test.slow(); // three pages in turn
   for (const section of ["profiles", "fingerprints", "settings"] as const) {
     await openApp(page, { section });
     await info(page).click();
     const help = page.getByRole("dialog", { name: HELP[section].title });
     await expect(help, section).toBeVisible();
-    await expect(help.getByRole("button"), section).toHaveCount(1);
-    await expect(help.getByRole("button", { name: "Show me around" }), section).toBeVisible();
+    await expect(help.getByRole("button"), section).toHaveCount(0);
   }
 });

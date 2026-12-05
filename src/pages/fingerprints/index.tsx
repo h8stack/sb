@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { PageBody, PageHeader } from "../../widgets/PageHeader";
 import { useFingerprint, useVisibleFingerprints } from "../../entities/fingerprint";
 import { FingerprintImporter } from "../../features/manage-fingerprints";
@@ -10,7 +10,6 @@ import { useHeldLoading } from "../../shared/hooks/useHeldLoading";
 import { keyboardIsTaken, overlayHasKeyboard } from "../../shared/lib/keyboard";
 import { useDialogLife } from "../../shared/lib/useDialogLife";
 import { useT } from "../../shared/i18n";
-import { showMeAround } from "../../features/tour";
 
 export function FingerprintsPage() {
   const t = useT();
@@ -56,7 +55,7 @@ export function FingerprintsPage() {
       <PageHeader
         title={t("fingerprints.title")}
         count={!loading && ready && showControls ? count : undefined}
-        help={{ title: t("pageHelp.fingerprints.title"), body: t("pageHelp.fingerprints.body"), onTour: () => showMeAround("fingerprints") }}
+        help={{ title: t("pageHelp.fingerprints.title"), body: t("pageHelp.fingerprints.body") }}
         filter={showControls ? { value: search, onChange: setSearch } : undefined}
         actions={<FingerprintToolbar />}
       />

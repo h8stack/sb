@@ -1,6 +1,4 @@
 import { useEffect } from "react";
-import { useTour } from "../../tour";
-import { useWhatsNew } from "../../../shared/model/whatsNew";
 import { fetchLauncherOffer, offerLauncherUpdate } from "../model/launcherUpdate";
 
 /** The first check, a little after the start: the page and its rows come first. */
@@ -10,11 +8,8 @@ const RECHECK_MS = 6 * 60 * 60 * 1000;
 /** How often a found update looks for a free moment to ask. */
 const WAIT_MS = 3_000;
 
-/** Nothing else is asking: no dialog (What's new, the welcome, a question) and no tour. */
+/** Nothing else is asking: no question or dialog is open. */
 function free(): boolean {
-  const whatsNew = useWhatsNew.getState();
-  if (!whatsNew.decided || whatsNew.open) return false;
-  if (useTour.getState().run) return false;
   return !document.querySelector('[role="dialog"], [role="alertdialog"]');
 }
 

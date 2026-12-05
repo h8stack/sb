@@ -98,7 +98,7 @@ test("Profiles: a fresh install shows no column header, and its state is centere
   // Past onboarding (finished elsewhere, or an install too old to have it):
   // the list's own empty state shows, not the setup checklist that
   // otherwise replaces it on a brand new install.
-  await page.addInitScript(() => localStorage.setItem("shardx.onboarding", JSON.stringify({ version: 2, state: "done", proxySkipped: false, welcomeDone: true, tour: "done", pagesSeen: [], tipsOff: true })));
+  await page.addInitScript(() => localStorage.setItem("shardx.onboarding", JSON.stringify({ version: 2, state: "done", proxySkipped: false })));
   await openApp(page);
   const list = page.locator("[aria-label='Profiles']");
   await expect(page.getByText("No profiles yet")).toBeVisible();
@@ -113,7 +113,7 @@ test("Profiles: a fresh install shows no column header, and its state is centere
 for (const theme of ["light", "dark"] as const) {
   test(`Profiles: the empty-state icon tile has no ring, ${theme} theme`, async ({ page }) => {
     await setMock(page, { __shardxMockEmpty: true });
-    await page.addInitScript(() => localStorage.setItem("shardx.onboarding", JSON.stringify({ version: 2, state: "done", proxySkipped: false, welcomeDone: true, tour: "done", pagesSeen: [], tipsOff: true })));
+    await page.addInitScript(() => localStorage.setItem("shardx.onboarding", JSON.stringify({ version: 2, state: "done", proxySkipped: false })));
     await openApp(page, { theme });
     const tile = page.locator("[aria-label='Profiles'] [data-empty-state] > div").first();
     await expect(tile).toBeVisible();

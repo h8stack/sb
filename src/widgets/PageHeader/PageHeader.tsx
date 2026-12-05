@@ -34,7 +34,7 @@ const CAPPED = { form: FORM_WIDTH } as const;
 /// header's controls end where the page's one column ends, so the two share
 /// a right edge (merge point 5 review); the header itself, its drag area
 /// and its edge still span the window.
-export function PageHeader({ title, lead, count, help, after, filter, actions, width = "full", titleTour }: {
+export function PageHeader({ title, lead, count, help, after, filter, actions, width = "full" }: {
   title: string;
   /** Drawn instead of the title block, for a page whose heading is more than
    *  a word (the Automation editor's path and editable name). It must hold
@@ -44,8 +44,7 @@ export function PageHeader({ title, lead, count, help, after, filter, actions, w
   lead?: ReactNode;
   count?: HeaderCount;
   /** What the page is for, behind the (i) beside its title: a click opens a
-   *  popover with the title, two or three sentences and, when the page has a
-   *  tour, "Show me around" (LAYOUT-19, clarity fixes item 7). */
+   *  popover with the title and two or three sentences on the page. */
   help?: PageHelp;
   /** Beside the title and count (a View's Modified and Reset). */
   after?: ReactNode;
@@ -53,9 +52,6 @@ export function PageHeader({ title, lead, count, help, after, filter, actions, w
   filter?: Filter;
   actions?: ReactNode;
   width?: "full" | "form";
-  /** The tour's key for the title (`data-tour`), for a step that points at
-   *  the page when nothing smaller is there (Settings without its Save bar). */
-  titleTour?: string;
 }) {
   const t = useT();
   const filterRef = useRef<HTMLInputElement>(null);
@@ -164,7 +160,7 @@ export function PageHeader({ title, lead, count, help, after, filter, actions, w
             ring is the outline every stop draws, on keyboard focus only: a
             focus after a click is marked `data-pointer-focus` (focusPageStart)
             and app.css leaves its ring off. */}
-        <h1 data-page-title data-tour={titleTour} tabIndex={-1} className="m-0 min-w-0 truncate text-page-title text-text-strong-950 focus-ring">{title}</h1>
+        <h1 data-page-title tabIndex={-1} className="m-0 min-w-0 truncate text-page-title text-text-strong-950 focus-ring">{title}</h1>
         {countText !== null && (
           <span data-count className="shrink-0 text-ui text-text-soft-400 tabular-nums">{countText}</span>
         )}

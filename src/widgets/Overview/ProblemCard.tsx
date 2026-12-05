@@ -90,21 +90,9 @@ export function ProblemCard({ model, fresh, slot, onLeave }: { model: CardModel;
       <div className="col-start-1 row-start-2 flex min-h-0 flex-col justify-center py-2.5">
         <p id={whatId} className="m-0 line-clamp-2 text-ui text-text-strong-950 [text-wrap:pretty]">{model.what}</p>
         <p id={whyId} data-card-why className="m-0 mt-1 text-secondary text-text-sub-600 [text-wrap:pretty]">{model.why}</p>
-        {model.usage ? (
-          <div id={detailId} data-card-usage className="mt-1.5 flex flex-col gap-1">
-            <div aria-hidden="true" className="h-[5px] overflow-hidden rounded-full bg-bg-on-tile forced-colors:outline forced-colors:outline-1 forced-colors:outline-[CanvasText]">
-              <div className="h-full rounded-full bg-warning-base forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]" style={{ width: `${Math.round(model.usage.share * 100)}%` }} />
-            </div>
-            <div className="flex items-center justify-between gap-2 text-secondary tabular-nums text-text-soft-400">
-              <span className="truncate">{model.usage.used}</span>
-              {model.usage.ends && <span className="shrink-0">{model.usage.ends}</span>}
-            </div>
-          </div>
-        ) : (
-          <Tooltip content={model.detail} whenTruncated warm={false}>
-            <p id={detailId} data-card-detail className="m-0 mt-1 truncate text-secondary text-text-soft-400">{model.detail}</p>
-          </Tooltip>
-        )}
+        <Tooltip content={model.detail} whenTruncated warm={false}>
+          <p id={detailId} data-card-detail className="m-0 mt-1 truncate text-secondary text-text-soft-400">{model.detail}</p>
+        </Tooltip>
       </div>
       <div className="col-span-2 row-start-3 flex items-center justify-between gap-2 @min-[640px]/card:col-span-1 @min-[640px]/card:col-start-2 @min-[640px]/card:row-span-3 @min-[640px]/card:row-start-1 @min-[640px]/card:ml-6 @min-[640px]/card:flex-row-reverse @min-[640px]/card:self-center">
         {model.fix ? (

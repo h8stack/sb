@@ -4,10 +4,10 @@ import { openApp } from "./support/app";
 const tab = (page: Page, name: string) =>
   page.getByRole("tablist", { name: "Settings sections" }).getByRole("tab", { name });
 
-test("Settings has twelve sections", async ({ page }) => {
+test("Settings has eleven sections", async ({ page }) => {
   await openApp(page, { section: "settings" });
   const tabs = page.getByRole("tablist", { name: "Settings sections" }).getByRole("tab");
-  await expect(tabs).toHaveText(["General", "Appearance", "Profile defaults", "Templates", "Tags", "Views", "API & MCP", "Helper", "Storage", "Sync", "Other", "About"]);
+  await expect(tabs).toHaveText(["General", "Appearance", "Profile defaults", "Templates", "Tags", "Views", "API & MCP", "Helper", "Storage", "Sync", "About"]);
   await expect(tab(page, "General")).toHaveAttribute("aria-selected", "true");
 });
 
@@ -52,10 +52,9 @@ test("the sidebar's API status opens Settings on API & MCP", async ({ page }) =>
   await expect(page.getByRole("tabpanel").locator("[data-detail='base-url']")).toContainText(/Base URL\s*http:\/\/127\.0\.0\.1:40325/);
 });
 
-test("About shows the version and opens What's new", async ({ page }) => {
+test("About shows the version and update status", async ({ page }) => {
   await openApp(page, { section: "settings" });
   await tab(page, "About").click();
   await expect(page.locator("main").getByText(/2\.0\.3/).first()).toBeVisible();
-  await page.locator("main").getByRole("button", { name: "What’s new" }).click();
-  await expect(page.getByRole("dialog", { name: /What’s new/ })).toBeVisible();
+  await expect(page.locator("main")).toContainText("Up to date");
 });

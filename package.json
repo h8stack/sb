@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:mock": "VITE_MOCK=1 vite",
+    "dev:mock": "node scripts/dev-mock.mjs",
     "build:ui-kit": "npm --prefix ui-kit ci --no-audit --no-fund && npm --prefix ui-kit run build:lib",
     "prebuild": "npm run build:ui-kit",
     "build": "tsc && vite build",
@@ -15,7 +15,7 @@
     "check:errors": "node scripts/check-errors.mjs",
     "test:e2e": "playwright test",
     "e2e:built": "E2E_BUILT=1 playwright test --project=dev --project=compact --project=forced-colors",
-    "preview:mock": "VITE_MOCK=1 vite build --outDir dist-mock && vite preview --outDir dist-mock --host 127.0.0.1 --port 4173 --strictPort",
+    "preview:mock": "node scripts/dev-mock.mjs build --outDir dist-mock && vite preview --outDir dist-mock --host 127.0.0.1 --port 4173 --strictPort",
     "lint": "eslint . && node scripts/check-allowlist.mjs",
     "check": "tsc && npm run lint && npm run check:i18n && npm run check:errors && npm run check:classes && npm run check:kit && npm run test:scripts && npm run test:unit && npm run check:contrast && npm run check:colors",
     "check:classes": "node scripts/check-classes.mjs",

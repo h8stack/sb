@@ -34,7 +34,7 @@ export async function fetchLauncherOffer(): Promise<LauncherOffer | null> {
 }
 
 /** Asks "Update?" for `offer`, then updates on Update. `asked`: opened by the
- *  person (Settings, What's new), so an earlier Not now does not hold it back. */
+ *  person (Settings), so an earlier Not now does not hold it back. */
 export async function offerLauncherUpdate(offer: LauncherOffer, asked = false): Promise<void> {
   if (busy || (!asked && notNow === offer.version)) return;
   busy = true;
@@ -105,7 +105,7 @@ async function install(v: string): Promise<void> {
   }
 }
 
-/** Settings and What's new: checks again and asks at once. */
+/** Settings: checks again and asks at once. */
 export async function askLauncherUpdate(): Promise<void> {
   const offer = await fetchLauncherOffer();
   if (offer) await offerLauncherUpdate(offer, true);

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge, Button, DataList, DialogModal, EmptyState, Input, Tooltip, useLatched, type MenuItem } from "@proxyshard/shardx-ui-kit";
 import { PageBody, PageHeader } from "../../widgets/PageHeader";
 import { AddExtensionMenu, LinkStoreDialog, UpdateConfirmDialog, UpdateStatus, stopAndUpdate } from "../../features/manage-extensions";
@@ -19,7 +19,6 @@ import { useDialogLife } from "../../shared/lib/useDialogLife";
 import { useT } from "../../shared/i18n";
 import { useScrollMemory } from "../../shared/model/scrollMemory";
 import { refocusPageFilter } from "../../shared/lib/focus";
-import { showMeAround } from "../../features/tour";
 
 /** `copies`: how many times it is installed, by Web Store item or else name and version (1 when once).
  *  `update`: where its Web Store update stands, when it has a record. */
@@ -107,7 +106,7 @@ function LinkDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
           className="mono"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://chromewebstore.google.com/detail/…"
+          placeholder="https://chromewebstore.google.com/detail/â€¦"
           error={disallowed ? t("extensions.linkHttp") : undefined}
           hint={offStore ? t("extensions.linkOffStore") : undefined}
         />
@@ -212,7 +211,7 @@ export function ExtensionsPage() {
   const linkStoreFor = useLatched(linkFor);
   const linkStoreLife = useDialogLife(linkFor !== null);
   const updateMenu = useUpdateMenu();
-  // Linked ones only: a check of none asks nothing (§3.2.1).
+  // Linked ones only: a check of none asks nothing (Â§3.2.1).
   const anyLinked = Object.values(updates).some((u) => u.state !== "unlinked");
   const updatable = items.filter((e) => canUpdate(updates[e.id])).length;
 
@@ -254,7 +253,7 @@ export function ExtensionsPage() {
       <PageHeader
         title={t("extensions.title")}
         count={!loading && status === "ready" && !empty ? shown.length : undefined}
-        help={{ title: t("pageHelp.extensions.title"), body: t("pageHelp.extensions.body"), onTour: () => showMeAround("extensions") }}
+        help={{ title: t("pageHelp.extensions.title"), body: t("pageHelp.extensions.body") }}
         filter={empty ? undefined : { value: search, onChange: setSearch }}
         actions={
           <>

@@ -82,38 +82,6 @@ test("the proxy added from the checklist is not left open in Peek", async ({ pag
   await expect(page.locator("aside[data-peek='proxy']")).toHaveCount(0);
 });
 
-// Final review I1: on a first install the checklist's proxy round trip met the
-// Proxies page tip. It started as the importer closed (the Profiles reload was
-// still on its way) and rode the jump back, a card over Profiles whose Next
-// drove the person to Proxies again. `openApp`'s default has the tips off, so
-// only a fresh install shows it.
-test("a fresh install: the checklist's proxy round trip leaves no tip over Profiles, and Proxies still plays its tip later", async ({ page }) => {
-  await empty(page);
-  await openApp(page, { onboarding: "fresh" });
-  const welcome = page.getByRole("dialog", { name: "Welcome to ShardBrowser" });
-  await expect(welcome).toBeVisible();
-  await welcome.getByRole("button", { name: "Skip", exact: true }).click();
-  await expect(welcome).toHaveCount(0);
-  await step(page, "Connect through a proxy").getByRole("button", { name: "Add a proxy" }).click();
-  await expect(heading(page)).toHaveText("Proxies");
-  await page.getByRole("textbox", { name: "Paste one proxy per line" }).fill("socks5://1.2.3.4:1080");
-  await page.getByRole("button", { name: "Preview", exact: true }).click();
-  await page.getByRole("button", { name: "Add 1 proxy", exact: true }).click();
-  await expect(heading(page)).toHaveText("All profiles");
-  await expect(step(page, "Connect through a proxy")).toHaveAttribute("data-done", "");
-  // No tour card, over Profiles or anywhere, once the tip's window has passed.
-  await page.waitForTimeout(800);
-  await expect(page.locator("[data-tour-layer]")).toHaveCount(0);
-  await expect(page.locator("[data-tour-card]")).toHaveCount(0);
-  await expect(heading(page)).toHaveText("All profiles");
-  // The tip that was cut short was not read: the page is still unseen, and its next visit plays it.
-  expect((await page.evaluate(() => JSON.parse(localStorage.getItem("shardx.onboarding")!))).pagesSeen).toEqual([]);
-  await page.locator("aside [data-nav='proxies']").click();
-  const card = page.locator("[data-tour-card]");
-  await expect(card).toHaveAttribute("data-step", "proxiesAdd");
-  await expect(card).toContainText("1 of 2");
-});
-
 test("Skip marks the proxy step done; Hide puts the card away for good", async ({ page }) => {
   await empty(page);
   await openApp(page);

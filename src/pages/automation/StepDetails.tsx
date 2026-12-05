@@ -14,11 +14,11 @@ import { MultiSelect, type MSOption } from "../../shared/ui/MultiSelect";
 import { StepIcon } from "../../shared/icons";
 import { useT } from "../../shared/i18n";
 import {
-  psCountries,
-  psRegions,
-  psCities,
-  psResiIsps,
-} from "../../entities/proxyshard";
+  resiCountries,
+  resiRegions,
+  resiCities,
+  resiIsps,
+} from "../../shared/lib/residentialGeo";
 import { SelectField } from "../../shared/ui/SelectField";
 import { NumField } from "../../shared/ui/NumField";
 
@@ -115,7 +115,8 @@ function ProjectStepField({
 }
 
 /** A searchable multi-select for a residential location dimension, with options
- *  loaded from ProxyShard and each level depending on the one above it. */
+ *  loaded from the engine's location catalogue and each level depending on the
+ *  one above it. */
 function ResiLocField({
   source,
   block,
@@ -145,10 +146,10 @@ function ResiLocField({
     let alive = true;
     setLoading(true);
     const req =
-      source === "country" ? psCountries(plan)
-      : source === "region" ? psRegions(plan, country)
-      : source === "city" ? psCities(plan, country, region)
-      : psResiIsps(plan, country, region, city);
+      source === "country" ? resiCountries(plan)
+      : source === "region" ? resiRegions(plan, country)
+      : source === "city" ? resiCities(plan, country, region)
+      : resiIsps(plan, country, region, city);
     req
       .then((r: { results?: { code: string; name: string }[] }) => {
         if (!alive) return;

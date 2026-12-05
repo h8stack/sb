@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { Button, DialogModal, TabPanel, Tabs } from "@proxyshard/shardx-ui-kit";
-import { InfoIcon } from "../../../shared/icons";
 import { isMod } from "../../../shared/lib/keyboard";
 import { commitFocusedField } from "../../../shared/lib/commitField";
 import { useUnsaved } from "../../../shared/model/unsaved";
@@ -8,7 +7,6 @@ import { LoadError, LoadingRows } from "../../../shared/ui/ListStates";
 import { useT } from "../../../shared/i18n";
 import { settingsRefusal, useProfile } from "../../../entities/profile";
 import { useRightsChange } from "../../../entities/space";
-import { walkTheForm } from "../../tour/lib/profileTour";
 import {
   PROFILE_FORM_TABS, canSave, changedTabs, closeProfileForm, isDirty, openProfileForm, openTemplateForm, passwordProblemOf, problemsOf, readOnlyWhy, reloadProfileForm,
   rightsProblem, saveProfileForm, setProfileFormTab, useProfileForm, type ProfileFormTab,
@@ -32,9 +30,7 @@ function TabState({ text, error }: { text: string; error?: boolean }) {
 }
 
 /// The profile form, mounted once (App): "New profile" and "Edit Profile 7"
-/// in one large dialog, four tabs, Cancel and Save (or Create profile). A new
-/// profile's form has a quiet "Show me around" beside the tabs: the walk
-/// through the form (the tour), on the form as it is.
+/// in one large dialog, four tabs, Cancel and Save (or Create profile).
 /// Save is pressable only when something changed and every field is valid,
 /// and the reason it is not shows as words beside it. While it saves the
 /// fields are read-only. Cmd/Ctrl+S saves: an app command cannot run while a
@@ -178,21 +174,6 @@ export function ProfileFormDialog() {
                 onChange={(v) => setProfileFormTab(v as ProfileFormTab)}
               />
             </div>
-            {mode === "create" && (
-              // The walk is about making a profile, so only its form has it. A
-              // quiet link, as the (i) on a page: the form's own buttons stay Cancel and Create.
-              <Button
-                variant="neutral"
-                mode="link"
-                size="3xsmall"
-                className="shrink-0"
-                disabled={saving}
-                leftIcon={<InfoIcon className="size-3.5" />}
-                onClick={walkTheForm}
-              >
-                {t("profileForm.showMe")}
-              </Button>
-            )}
             {asTemplate}
           </div>
           <fieldset disabled={saving || !!readOnly} data-read-only={readOnly ? "" : undefined} className="m-0 min-w-0 border-0 p-0">

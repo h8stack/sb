@@ -8,12 +8,18 @@ import { appModule, openApp } from "./support/app";
 const scale = (page: Page) =>
   page.addInitScript(() => Object.assign(window, { __shardxMockFolders: 10, __shardxMockPinned: 3 }));
 const groupHeading = (page: Page, name: string) => page.locator("aside nav").getByRole("button", { name, exact: true });
-const PAGES = ["proxies", "fingerprints", "extensions", "bookmarks", "automation", "proxyshard", "trash", "settings"];
+const PAGES = ["proxies", "fingerprints", "extensions", "bookmarks", "automation", "trash", "settings"];
 
 test("with 12 Folders and 5 pinned at 1280 x 800 every page link is on screen", async ({ page }) => {
   await scale(page);
   await openApp(page);
   for (const id of PAGES) await expect(page.locator(`aside [data-nav='${id}']`), id).toBeInViewport({ ratio: 1 });
+});
+
+test("the sidebar's version opens Settings > About", async ({ page }) => {
+  await openApp(page);
+  await page.getByRole("button", { name: /ShardBrowser v\d/ }).click();
+  await expect(page.getByRole("tablist", { name: "Settings sections" }).getByRole("tab", { name: "About" })).toHaveAttribute("aria-selected", "true");
 });
 
 test("the Folders list shows 8, then Show 4 more expands it in place", async ({ page }) => {
@@ -74,7 +80,6 @@ test("groups are named; the one-item groups are gone (CRAFT-16, A11Y-19)", async
   expect(names).toEqual(["Pinned", "Folders", "Views"]);
   await expect(page.locator("aside [data-sidebar-fixed] [data-nav='profiles']")).toBeVisible();
   await expect(page.locator("aside [data-sidebar-fixed] [data-nav='automation']")).toBeVisible();
-  await expect(page.locator("aside [data-sidebar-fixed] [data-nav='proxyshard']")).toBeVisible();
 });
 
 // ---- Folding (owner feedback 5s) --------------------------------------------
@@ -365,6 +370,7 @@ test("in the rail pinned profiles show their two letters, and the tooltip says w
 });
 
 test("with traffic lights the panels start below a 38 px strip and the rail stays 56 px (LAYOUT-09)", async ({ page }) => {
+  test.skip(process.platform !== "darwin", "the 38 px title strip belongs to macOS");
   await page.addInitScript(() => { (window as unknown as { isTauri: boolean }).isTauri = true; });
   await openApp(page);
   await page.keyboard.press("ControlOrMeta+Backslash");

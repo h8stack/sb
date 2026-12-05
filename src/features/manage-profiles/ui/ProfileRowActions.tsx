@@ -8,7 +8,6 @@ import { rowActionIcons } from "../../../shared/ui/rowActionIcons";
 import type { RowTone } from "../../../shared/ui/rowFill";
 import type { Command } from "../../../shared/commands";
 import { ariaOf, capOf, command, commandsFor, iconOf, labelOf, reasonOf, runCommand } from "../../commands";
-import { useTour } from "../../tour/model/useTour";
 
 const isPin = (c: Command) => c.id === "profile.pin" || c.id === "profile.unpin";
 
@@ -18,7 +17,7 @@ const isPin = (c: Command) => c.id === "profile.pin" || c.id === "profile.unpin"
 /// row, not only under the row menu, which still carries every item for
 /// right-click); their names and keys are the registry's, as the menus and
 /// the sheet print them (UI-29).
-export function ProfileRowActions({ profile, onMore, tabIndex, editing, tone, lead, built = true, tourStart = false }: {
+export function ProfileRowActions({ profile, onMore, tabIndex, editing, tone, lead, built = true }: {
   profile: ProfileMeta;
   onMore: (e: React.MouseEvent) => void;
   /** -1 keeps the buttons out of the Tab order (rows other than the active one). */
@@ -34,10 +33,6 @@ export function ProfileRowActions({ profile, onMore, tabIndex, editing, tone, le
    *  `engaged`): hidden and out of reach until then, so a row a scroll
    *  brings in does not build them for nothing. Start/Stop and More stay. */
   built?: boolean;
-  /** The tour's Start step points at this row's button: it carries the
-   *  tour's key and stays in view for that step (it shows on hover only,
-   *  and the tour blocks the pointer). */
-  tourStart?: boolean;
 }) {
   const t = useT();
   const p = profile;
@@ -47,7 +42,6 @@ export function ProfileRowActions({ profile, onMore, tabIndex, editing, tone, le
   const isCancelling = useProfile((s) => s.cancelling.has(p.id));
   // Renders again when its session ends: startRefusal reads it.
   useSaving((s) => s.ids.has(p.id));
-  const tourShowsStart = useTour((s) => tourStart && s.run?.steps[s.run.index]?.target === "start");
   const runCmd = command(isRunning ? "profile.stop" : "profile.start");
   const runLabel = labelOf(runCmd.id);
   // A team's: no Start, or another device has it open; a synced one open on another computer,
@@ -64,7 +58,7 @@ export function ProfileRowActions({ profile, onMore, tabIndex, editing, tone, le
     <RowHoverActions
       editing={editing}
       tone={tone}
-      persistFixed={isRunning || isStarting || tourShowsStart}
+      persistFixed={isRunning || isStarting}
       lead={built ? lead : undefined}
       fixed={
         <>
@@ -84,7 +78,6 @@ export function ProfileRowActions({ profile, onMore, tabIndex, editing, tone, le
               size="3xsmall"
               // A dense row button: no press scale (S3).
               static
-              data-tour={tourStart ? "start" : undefined}
               // The row buttons' inside ring (see rowButtonHoverClass).
               className="min-w-[76px] focus-ring-inset"
               leftIcon={

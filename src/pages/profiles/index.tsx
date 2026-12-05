@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ComponentProps } from "react";
+﻿import { useEffect, useRef, type ComponentProps } from "react";
 import { activeTeam, useSpace } from "../../entities/space";
 import { countActiveFilters, useCurrentView, useListTotal, useProfileUi, useVisibleProfiles, viewName } from "../../entities/profile";
 import { loadSignalSources } from "../../entities/signals";
@@ -17,7 +17,6 @@ import { ProfilePeek } from "../../widgets/ProfilePeek";
 import { useHeldLoading } from "../../shared/hooks/useHeldLoading";
 import { ListColumn } from "../../shared/ui/ListColumn";
 import { PEEK_GAP, usePeekWidth } from "../../shared/ui/peek";
-import { showMeAround } from "../../features/tour";
 
 // Profile data and process polling are loaded by the app shell (App.tsx):
 // the sidebar needs them on every page.
@@ -55,9 +54,8 @@ export function ProfilesPage() {
     return !!team && (!team.admin || (!!st && st.state !== "ready" && !st.synced_at));
   });
   const showSetup = setup.active && status === "ready" && !loading && !teamWaits;
-  // The problem cards read the proxies' last tests, the timezones those
-  // judge and the ProxyShard plans: once per app session, when this page
-  // first opens.
+  // The problem cards read the proxies' last tests and the timezones those
+  // judge: once per app session, when this page first opens.
   useEffect(() => { loadSignalSources(); }, []);
   // The list's row (its column and Peek): the overview sizes to it (below).
   const listRow = useRef<HTMLDivElement>(null);
@@ -71,7 +69,7 @@ export function ProfilesPage() {
       <PageHeader
         title={view ? viewName(view, t) : folder === "all" ? t("profiles.allTitle") : folder}
         count={!loading && status === "ready" && !empty ? (narrowed ? { shown: visible.length, total } : visible.length) : undefined}
-        help={{ title: t("pageHelp.profiles.title"), body: t("pageHelp.profiles.body"), onTour: () => showMeAround("profiles") }}
+        help={{ title: t("pageHelp.profiles.title"), body: t("pageHelp.profiles.body") }}
         after={<ViewBar />}
         filter={empty ? undefined : { value: search, onChange: setSearch }}
         actions={<ProfileToolbar empty={empty} />}

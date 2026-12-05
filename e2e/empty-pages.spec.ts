@@ -17,7 +17,7 @@ type Case = { name: string; title: string; action: string | null; open: (page: P
 
 const fresh = (section: string) => async (page: Page) => {
   await mockKnobs(page, { __shardxMockEmpty: true });
-  await page.addInitScript(() => localStorage.setItem("shardx.onboarding", JSON.stringify({ version: 2, state: "done", proxySkipped: false, welcomeDone: true, tour: "done", pagesSeen: [], tipsOff: true })));
+  await page.addInitScript(() => localStorage.setItem("shardx.onboarding", JSON.stringify({ version: 2, state: "done", proxySkipped: false })));
   await openApp(page, { section });
 };
 const noAutomation = async (page: Page) => {

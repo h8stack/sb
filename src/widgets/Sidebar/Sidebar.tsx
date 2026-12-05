@@ -11,7 +11,6 @@ import {
   NavExtensionsIcon,
   NavFingerprintsIcon,
   NavSettingsIcon,
-  NavShopIcon,
   NavTrashIcon,
   RouteIcon,
   SearchIcon,
@@ -30,7 +29,6 @@ import { useNarrowWindow } from "../../shared/hooks/useNarrowWindow";
 import type { RtUpdate, Section } from "../../shared/types";
 import { useNav } from "../../shared/model/navigation";
 import { useKeyPrefs } from "../../shared/model/keyPrefs";
-import { useWhatsNew } from "../../shared/model/whatsNew";
 import { useLang, useT } from "../../shared/i18n";
 import {
   leaveList, profileStatus, proxyMissing, useAllViews, useFolderLook, useFolders, useProfile, useProfileUi, useRunningCount, useSaving,
@@ -882,10 +880,9 @@ function SpaceItem({ compact }: { compact: boolean }) {
   );
 }
 
-/** The launcher version; opens What's new and flags an available update. */
+/** The launcher version; opens About and flags an available update. */
 function VersionItem({ compact }: { compact: boolean }) {
   const t = useT();
-  const openWhatsNew = useWhatsNew((s) => s.setOpen);
   const [info, setInfo] = useState<RtUpdate | null>(null);
   useEffect(() => {
     invoke<RtUpdate>("launcher_update_check").then(setInfo).catch(() => {});
@@ -893,12 +890,10 @@ function VersionItem({ compact }: { compact: boolean }) {
   return (
     <NavItem
       size="small"
-      // The app fetches What's new's code ahead when this is reached (App.tsx).
-      data-nav="whats-new"
       icon={<span className="brand-mark flex"><ShardMini /></span>}
       label={t("sidebar.launcherVersion", { v: info?.current ?? "…" })}
       collapsed={compact}
-      onClick={() => openWhatsNew(true)}
+      onClick={() => void useNav.getState().openSettings("about")}
       badge={info?.update_available && <Badge color="warning" size="small">{t("sidebar.updateBadge")}</Badge>}
     />
   );
@@ -1056,7 +1051,6 @@ export function Sidebar() {
           <ExtensionsItem compact={compact} />
           <PageItem id="bookmarks" label={t("sidebar.navBookmarks")} icon={<NavBookmarksIcon className="size-3.5" />} compact={compact} />
           <PageItem id="automation" label={t("sidebar.navProjects")} icon={<NavAutomationIcon className="size-3.5" />} compact={compact} />
-          <PageItem id="proxyshard" label={t("sidebar.navAccountShop")} icon={<NavShopIcon className="size-3.5" />} compact={compact} />
         </div>
         {/* The lists that grow with the user's data scroll on their own. */}
         <ScrollArea>

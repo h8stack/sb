@@ -1,2 +1,2 @@
-export { useOnboarding, shouldWelcome, useShouldWelcome, type OnboardingState, type TourState } from "./model/onboarding";
+export { useOnboarding, type OnboardingState } from "./model/onboarding";
 export { useSetupSteps, type SetupStepId } from "./lib/useSetupSteps";

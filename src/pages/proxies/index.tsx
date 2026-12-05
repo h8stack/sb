@@ -7,7 +7,6 @@ import { storeBus } from "../../shared/lib/storeBus";
 import { useDialogLife } from "../../shared/lib/useDialogLife";
 import { useNav } from "../../shared/model/navigation";
 import { useProfile } from "../../entities/profile";
-import { usePsAccount } from "../../entities/proxyshard";
 import { useOnboarding } from "../../features/onboarding";
 import { ProxyBulkImporter, ProxyFilterChips } from "../../features/manage-proxies";
 import { ProxyList } from "../../widgets/ProxyList";
@@ -16,7 +15,6 @@ import { ProxyPeek } from "../../widgets/ProxyPeek";
 import { ProxyBulkBar } from "../../widgets/ProxyBulkBar";
 import { useT } from "../../shared/i18n";
 import { ListColumn } from "../../shared/ui/ListColumn";
-import { showMeAround } from "../../features/tour";
 
 export function ProxiesPage() {
   const t = useT();
@@ -40,9 +38,6 @@ export function ProxiesPage() {
   const loading = useHeldLoading(status === "idle" || status === "loading");
 
   useEffect(() => { init(); }, [init]);
-  // The ProxyShard account, for the page's ProxyShard parts.
-  const psInit = usePsAccount((s) => s.init);
-  useEffect(() => { psInit(); }, [psInit]);
   // Pick up proxies/profiles added via the automation API or MCP live.
   useStoreChanged(reload);
 
@@ -51,7 +46,7 @@ export function ProxiesPage() {
       <PageHeader
         title={t("proxies.title")}
         count={!loading && ready && !empty ? (search.trim() || filterCount > 0 ? { shown: count, total } : count) : undefined}
-        help={{ title: t("pageHelp.proxies.title"), body: t("pageHelp.proxies.body"), onTour: () => showMeAround("proxies") }}
+        help={{ title: t("pageHelp.proxies.title"), body: t("pageHelp.proxies.body") }}
         filter={empty ? undefined : { value: search, onChange: setSearch }}
         actions={<ProxyToolbar empty={empty} />}
       />

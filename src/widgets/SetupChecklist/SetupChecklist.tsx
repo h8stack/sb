@@ -9,7 +9,6 @@ import { useProfile } from "../../entities/profile";
 import { useProxy } from "../../entities/proxy";
 import { ImportProfilesButton, NewProfileButton } from "../../features/manage-profiles";
 import { useOnboarding, useSetupSteps, type SetupStepId } from "../../features/onboarding";
-import { startProfileTour } from "../../features/tour";
 
 /// Get started: add a proxy, create a profile, start it. Full as the Profiles
 /// empty state on a fresh install; compact above the list once profiles
@@ -148,11 +147,8 @@ function StepAction({ id, current, proxyId }: { id: SetupStepId; current: boolea
     return (
       <div className="flex shrink-0 items-center gap-1">
         {/* New profile first: it is the step's button, where the keyboard goes
-            when the step before is done. Show me how walks the same form. */}
+            when the step before is done. */}
         <NewProfileButton proxyId={proxyId} size="3xsmall" mode={mode} />
-        <Button variant="neutral" mode="ghost" size="3xsmall" onClick={() => void startProfileTour({ proxyId })}>
-          {t("setup.showMe")}
-        </Button>
       </div>
     );
   }

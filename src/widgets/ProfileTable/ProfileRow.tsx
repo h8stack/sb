@@ -733,8 +733,6 @@ export const ProfileRow = memo(function ProfileRow({ profile, proxy, top, column
           editing={editing !== null}
           tone={tone}
           built={built}
-          // The first row's Start is the one the tour points at.
-          tourStart={rowIndex === 2}
           lead={built && last && PROFILE_EDITABLE.has(last) ? editOf(last, true) : undefined}
           onMore={(e) => { e.stopPropagation(); openMenu(e); }}
         />

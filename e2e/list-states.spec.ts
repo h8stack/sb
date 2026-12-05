@@ -205,8 +205,8 @@ test("while the list loads or fails, the header shows no count", async ({ page }
 });
 
 test("onboarding in progress: while Profiles loads it shows placeholders, and a failure shows Retry", async ({ page }) => {
-  // The welcome is answered already: this test is about the list, not about the welcome.
-  await page.addInitScript(() => localStorage.setItem("shardx.onboarding", JSON.stringify({ version: 2, state: "active", proxySkipped: false, welcomeDone: true, tour: "done", pagesSeen: [], tipsOff: true })));
+  // The checklist is not in this test's way.
+  await page.addInitScript(() => localStorage.setItem("shardx.onboarding", JSON.stringify({ version: 2, state: "active", proxySkipped: false })));
   await fail(page, { profile_list: 1 });
   await openApp(page);
   await expect(page.getByText("Couldn’t load profiles")).toBeVisible();

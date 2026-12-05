@@ -258,7 +258,6 @@ test("dark: the page panel, a list tile and its header keep their step-1 backgro
 const TABLES = [
   { section: "profiles", name: "Profiles" },
   { section: "bookmarks", name: "Bookmarks" },
-  { section: "proxyshard", name: "Orders" },
 ] as const;
 
 /** A table's header row as it reads: its height, first label's type, the
@@ -295,14 +294,12 @@ for (const theme of ["light", "dark"] as Theme[]) {
         .toEqual({ height: profiles.height, size: profiles.size, weight: profiles.weight, color: profiles.color, radius: profiles.radius });
     }
     expect(profiles).toMatchObject({ height: 32, size: "12px", weight: "500", radius: "0px" });
-    // The label's offset from the list's edge: all three tables are tiles
+    // The label's offset from the list's edge: every table is a tile
     // (Profiles since vf-f, merge point 12), so the first label sits 16 px in.
-    // Profiles selects, and its select box has its own slot before Name (owner,
-    // 2026-10-07): its first label sits 38 px further in, the lists that select
-    // nothing keep the 16. Bookmarks selects too since bulk delete (2.1.3).
-    expect(facts.Orders.offset).toBe(16);
-    expect(facts.Profiles.offset).toBe(facts.Orders.offset + 38);
+    // Both tables select, and the select box has its own slot before Name:
+    // their first labels sit the same 38 px further in.
     expect(facts.Bookmarks.offset).toBe(facts.Profiles.offset);
+    expect(facts.Profiles.offset).toBe(16 + 38);
   });
 
   test(`the header reads as the rows' own fill; one divider, a row divider's twin, parts it from the first row; no border round the table (${theme})`, async ({ page }) => {

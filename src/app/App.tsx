@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "@proxyshard/shardx-ui-kit";
 // Loading the definitions registers them: every surface finds its commands
 // from the first render. The app's keys come from them too.
@@ -11,10 +11,7 @@ import { LiveAnnouncer } from "../widgets/LiveAnnouncer/LiveAnnouncer";
 import { ConfirmHost } from "../widgets/ConfirmHost/ConfirmHost";
 import { PasswordHost } from "../widgets/PasswordHost/PasswordHost";
 import { UnsavedGuard } from "../widgets/UnsavedGuard/UnsavedGuard";
-import { StarModal } from "../widgets/StarModal/StarModal";
 import { HelperWatcher } from "../widgets/HelperWatcher";
-import { WhatsNewGate } from "../widgets/WhatsNewGate";
-import { PsTrialModal } from "../features/proxyshard";
 import { ProfilesPage } from "../pages/profiles";
 import { ShellWindowControls } from "../widgets/WindowControls/WindowControls";
 import { AssignProxiesHost, FolderDialog } from "../features/manage-profiles";
@@ -22,9 +19,7 @@ import { ViewDialog } from "../features/manage-views";
 import { ProfileFormDialog, SaveTemplateDialog } from "../features/profile-form";
 import { CommandPalette } from "../features/command-palette";
 import { ShortcutSheet } from "../features/shortcuts";
-import { TourEndCard, TourLayer, WelcomeDialog, usePageTips } from "../features/tour";
 import { useNav } from "../shared/model/navigation";
-import { useWhatsNew } from "../shared/model/whatsNew";
 import { useT } from "../shared/i18n";
 import type { Section } from "../shared/types";
 import { useThemeBridge } from "../shared/model/theme";
@@ -42,7 +37,6 @@ import { useStoreChanged } from "../shared/hooks/useStoreChanged";
 import { useQuitGuard } from "../shared/hooks/useQuitGuard";
 import { useLauncherUpdatePrompt } from "../features/launcher-update";
 import { useLauncherWarning } from "../shared/hooks/useLauncherWarning";
-import { trackSection } from "../shared/lib/analytics";
 import { focusIsLost, focusPageStart, landOnPage } from "../shared/lib/focus";
 import { shellPadClass, titleBarOnMouseDown } from "../shared/lib/dragWindow";
 import { storeBus } from "../shared/lib/storeBus";
@@ -52,59 +46,51 @@ import { LoadingCards, LoadingRows } from "../shared/ui/ListStates";
 import { whenIdle } from "../shared/lib/idle";
 import "./wireStores";
 
-// The startup chunk is the shell and the Profiles page; every other page,
-// and What's new with its release notes (80 KB of JSON), is a chunk of its
-// own, loaded when first asked for (speed lane 2026-10-02: the launcher's
-// startup script was 1,052 KB with every page in it). Nothing waits on them
-// in practice: the pointer or the keyboard on a sidebar item fetches that
-// page's code ahead (`useWarmPages`), and once the first rows are on screen
-// and the app sits idle, every page is fetched in turn (`usePreloadPages`).
-// A page asked for before its code is in shows its own header over its
-// loading look in its place (`SectionLoading`), which the loading look
-// itself holds back for its first moments, so a quick load shows the header
-// only.
+// The startup chunk is the shell and the Profiles page; every other page is a
+// chunk of its own, loaded when first asked for (speed lane 2026-10-02: the
+// launcher's startup script was 1,052 KB with every page in it). Nothing waits
+// on them in practice: the pointer or the keyboard on a sidebar item fetches
+// that page's code ahead (`useWarmPages`), and once the first rows are on
+// screen and the app sits idle, every page is fetched in turn
+// (`usePreloadPages`). A page asked for before its code is in shows its own
+// header over its loading look in its place (`SectionLoading`), which the
+// loading look itself holds back for its first moments, so a quick load shows
+// the header only.
 const loadProxies = () => import("../pages/proxies");
-const loadProxyShard = () => import("../pages/proxyshard");
 const loadFingerprints = () => import("../pages/fingerprints");
 const loadExtensions = () => import("../pages/extensions");
 const loadBookmarks = () => import("../pages/bookmarks");
 const loadTrash = () => import("../pages/trash");
 const loadSettings = () => import("../pages/settings");
-const loadWhatsNew = () => import("../widgets/WhatsNewDialog");
 const loadAutomation = () => import("../pages/automation");
 const loadTeam = () => import("../pages/team");
 const ProxiesPage = lazy(() => loadProxies().then((m) => ({ default: m.ProxiesPage })));
-const ProxyShardPage = lazy(() => loadProxyShard().then((m) => ({ default: m.ProxyShardPage })));
 const FingerprintsPage = lazy(() => loadFingerprints().then((m) => ({ default: m.FingerprintsPage })));
 const ExtensionsPage = lazy(() => loadExtensions().then((m) => ({ default: m.ExtensionsPage })));
 const BookmarksPage = lazy(() => loadBookmarks().then((m) => ({ default: m.BookmarksPage })));
 const TrashPage = lazy(() => loadTrash().then((m) => ({ default: m.TrashPage })));
 const SettingsPage = lazy(() => loadSettings().then((m) => ({ default: m.SettingsPage })));
-const WhatsNewDialog = lazy(() => loadWhatsNew().then((m) => ({ default: m.WhatsNewDialog })));
 const AutomationPage = lazy(() => loadAutomation().then((m) => ({ default: m.AutomationPage })));
 const TeamPage = lazy(() => loadTeam().then((m) => ({ default: m.TeamPage })));
 const WARM: Partial<Record<string, () => Promise<unknown>>> = {
   proxies: loadProxies,
-  proxyshard: loadProxyShard,
   fingerprints: loadFingerprints,
   extensions: loadExtensions,
   bookmarks: loadBookmarks,
   trash: loadTrash,
   settings: loadSettings,
-  "whats-new": loadWhatsNew,
   automation: loadAutomation,
   // The space switcher's menu opens the Team page.
   space: loadTeam,
 };
 /** The order the idle preload fetches them in: the pages most sessions open first. */
-const PRELOAD = [loadProxies, loadFingerprints, loadExtensions, loadBookmarks, loadProxyShard, loadTrash, loadSettings, loadAutomation];
+const PRELOAD = [loadProxies, loadFingerprints, loadExtensions, loadBookmarks, loadTrash, loadSettings, loadAutomation];
 
 /** What each lazy page shows while its code loads: its own header (so its
  *  title and heading are there from the first frame) over its own loading
  *  look, cards or rows, at its own width. */
 const LOADING: Partial<Record<Section, { title: (t: ReturnType<typeof useT>) => string; look: "rows" | "cards" | "form"; width?: "form" }>> = {
   proxies: { title: (t) => t("proxies.title"), look: "rows" },
-  proxyshard: { title: () => "ShardX", look: "rows" },
   fingerprints: { title: (t) => t("fingerprints.title"), look: "cards" },
   extensions: { title: (t) => t("extensions.title"), look: "cards" },
   bookmarks: { title: (t) => t("bookmarks.heading"), look: "rows" },
@@ -147,14 +133,6 @@ function LazyPage({ section, children }: { section: Section; children: ReactNode
 function KeepKeyboard({ section }: { section: Section }) {
   useLayoutEffect(() => { if (focusIsLost()) focusPageStart(section); }, [section]);
   return null;
-}
-
-/** What's new, mounted once first opened and kept from then on, so it closes with its animation. */
-function WhatsNewHost() {
-  const open = useWhatsNew((s) => s.open);
-  const [wanted, setWanted] = useState(open);
-  if (open && !wanted) setWanted(true);
-  return wanted ? <Suspense fallback={null}><WhatsNewDialog /></Suspense> : null;
 }
 
 /** Every lazy page's code, fetched one at a time while the app sits idle,
@@ -215,9 +193,6 @@ function useWarmPages() {
 }
 
 export function App() {
-  const section = useNav((s) => s.section);
-
-  useEffect(() => { void trackSection(section); }, [section]);
   useLauncherWarning();
   // The profile list loads while the engine check runs, not after it (PERF-18):
   // it reads files only. The fingerprint library is read again after a first
@@ -230,7 +205,6 @@ export function App() {
       {/* Before the engine gate and the shell: the live regions exist from the first frame. */}
       <LiveAnnouncer />
       <HelperWatcher />
-      <WhatsNewGate />
       <FirstRunGate>
         <Shell />
       </FirstRunGate>
@@ -316,8 +290,6 @@ function Shell() {
   useThemeBridge();
   useWarmPages();
   usePreloadPages();
-  // The first visit to a page plays that page's short tip (onboarding spec 6).
-  usePageTips();
 
   // The sidebar and the page on the gray ground, 8 px apart and 8 px from
   // the window's edges (on macOS a 38 px title strip on top holds the
@@ -339,7 +311,6 @@ function Shell() {
         <EngineUpdateBanner />
         {section === "profiles" && <ProfilesPage />}
         {section === "proxies" && <LazyPage section="proxies"><ProxiesPage /></LazyPage>}
-        {section === "proxyshard" && <LazyPage section="proxyshard"><ProxyShardPage /></LazyPage>}
         {section === "fingerprints" && <LazyPage section="fingerprints"><FingerprintsPage /></LazyPage>}
         {section === "extensions" && <LazyPage section="extensions"><ExtensionsPage /></LazyPage>}
         {section === "bookmarks" && <LazyPage section="bookmarks"><BookmarksPage /></LazyPage>}
@@ -351,8 +322,6 @@ function Shell() {
       <ToastHost />
       <ConfirmHost />
       <UnsavedGuard />
-      <StarModal />
-      <WhatsNewHost />
       <FolderDialog />
       <AssignProxiesHost />
       <ViewDialog />
@@ -363,10 +332,6 @@ function Shell() {
       <PasswordHost />
       <CommandPalette />
       <ShortcutSheet />
-      <WelcomeDialog />
-      <PsTrialModal />
-      <TourLayer />
-      <TourEndCard />
       <ShellWindowControls />
     </div>
   );

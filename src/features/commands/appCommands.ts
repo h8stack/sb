@@ -1,16 +1,13 @@
-import { openUrl } from "@tauri-apps/plugin-opener";
 import { t } from "../../shared/i18n";
-import { siteUrl } from "../../shared/lib/utils";
 import {
-  ComputerIcon, FolderAddIconApp, GlobeIcon, HelpCircleIcon, KeyboardIcon, MoonIcon, NavAutomationIcon, NavBookmarksIcon, NavBrowsersIcon,
-  NavExtensionsIcon, NavFingerprintsIcon, NavPatchLogIcon, NavSettingsIcon, NavShopIcon, NavTrashIcon,
+  ComputerIcon, FolderAddIconApp, KeyboardIcon, MoonIcon, NavAutomationIcon, NavBookmarksIcon, NavBrowsersIcon,
+  NavExtensionsIcon, NavFingerprintsIcon, NavSettingsIcon, NavTrashIcon,
   RouteIcon, SpaceTeamIcon, StopIcon, SunIcon, AddIcon, SyncedIcon,
 } from "../../shared/icons";
 import type { Section } from "../../shared/types";
 import { useNav, type SettingsTab } from "../../shared/model/navigation";
 import { usePalette } from "../../shared/model/palette";
 import { useShortcutSheet } from "../../shared/model/shortcutSheet";
-import { useWhatsNew } from "../../shared/model/whatsNew";
 import type { Theme } from "@proxyshard/shardx-ui-kit";
 import { setThemeFromCommand } from "../../shared/model/theme";
 import { dropPref } from "../../pages/settings/useSettingsDraft";
@@ -20,8 +17,6 @@ import { defineCommands, type Command } from "../../shared/commands";
 import { leaveList, useProfile, useProfileUi } from "../../entities/profile";
 import { leaveEditor, useAutomation } from "../../entities/automation";
 import { toast } from "../../shared/model/toast";
-// The lib file, not the tour's index, so the registry does not load the tour's screens.
-import { takeTheTour } from "../tour/lib/entryPoints";
 // The stores alone, likewise: the team dialogs load with the sidebar and the Team page.
 import { activeTeam, adminRefusal, useSpace } from "../../entities/space";
 import { useCreateTeam } from "../create-team/model/store";
@@ -65,7 +60,6 @@ export const SETTINGS_TABS: Record<SettingsTab, () => string> = {
   helper: () => t("settings.tabHelper"),
   storage: () => t("settings.tabStorage"),
   sync: () => t("settings.tabSync"),
-  other: () => t("settings.tabOther"),
   about: () => t("settings.tabAbout"),
 };
 export const SETTINGS_TAB_IDS = Object.keys(SETTINGS_TABS) as SettingsTab[];
@@ -137,32 +131,6 @@ export const APP_COMMANDS: readonly Command[] = [
     run: () => useProfileUi.getState().setFolderDialog({ mode: "create" }),
   },
   {
-    ...APP, id: "app.whatsNew", group: "help", icon: NavPatchLogIcon,
-    focusAfter: true,
-    label: () => t("commands.whatsNew"),
-    surfaces: ["palette"],
-    run: () => useWhatsNew.getState().setOpen(true),
-  },
-  {
-    // The full tour from step 1, from any page (it goes to Profiles first).
-    // A guard dialog may open first (unsaved changes), then the tour's card:
-    // both take the keyboard, so the command runs after the palette has closed (PC-108).
-    ...APP, id: "app.tour", group: "help", icon: HelpCircleIcon,
-    focusAfter: true,
-    label: () => t("commands.takeTour"),
-    keywords: () => ["tutorial", "welcome", "onboarding", "replay"],
-    surfaces: ["palette"],
-    run: () => { void takeTheTour(); },
-  },
-  {
-    // The product site, in the system browser.
-    ...APP, id: "app.website", group: "help", icon: GlobeIcon,
-    label: () => t("commands.openWebsite"),
-    keywords: () => ["website", "site", "web", "shardbrowser"],
-    surfaces: ["palette"],
-    run: () => { void openUrl(siteUrl("palette")).catch(() => {}); },
-  },
-  {
     // Every running browser at once, from any page (IFACE-10). Listed only
     // while one runs; the store's own toast names any that failed.
     ...APP, id: "app.stopAll", group: "run", icon: StopIcon,
@@ -207,7 +175,6 @@ export const APP_COMMANDS: readonly Command[] = [
   { ...APP, id: "nav.bookmarks", group: "navigate", icon: NavBookmarksIcon, label: () => t("sidebar.navBookmarks"), surfaces: ["palette"], run: go("bookmarks") },
   // The pages' names before F5 made titles equal the nav labels still find them.
   { ...APP, id: "nav.automation", group: "navigate", icon: NavAutomationIcon, label: () => t("sidebar.navProjects"), keywords: () => ["projects"], surfaces: ["palette"], run: go("automation") },
-  { ...APP, id: "nav.proxyshard", group: "navigate", icon: NavShopIcon, label: () => t("sidebar.navAccountShop"), keywords: () => ["account", "shop", "proxyshard"], surfaces: ["palette"], run: go("proxyshard") },
   // In a team: for its admin, and for a member once they see rows of its Trash.
   { ...APP, id: "nav.trash", group: "navigate", icon: NavTrashIcon, label: () => t("sidebar.navTrash"), surfaces: ["palette"], when: () => { const team = activeTeam(useSpace.getState().state); return !team || team.admin || useTeamTrash.getState().seen; }, run: go("trash") },
   // The Team page has no row of its own: the space menu and these reach it.
