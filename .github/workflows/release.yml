@@ -427,11 +427,11 @@ jobs:
           body: |
             ## Install
 
-            * **macOS** (Apple Silicon — M1/M2/M3/M4) — download the `.dmg` and drag *ShardBrowser Launcher.app* to Applications.  The app is signed with an Apple Developer ID and notarized, so it opens like any other app.
+            * **macOS** (Apple Silicon — M1/M2/M3/M4) — download the `.dmg` and drag *ShardBrowser Launcher.app* to Applications.  The build is signed and notarized when the release has the Apple credentials; an unsigned build may need *System Settings → Privacy & Security → Open Anyway*.
             * **Windows** — `.msi` installer, or the installer-free **portable** `ShardBrowser-Launcher-portable-win-x64.exe` (just run it — needs the Evergreen WebView2 runtime, preinstalled on Windows 10/11).  SmartScreen will warn: *More info* → *Run anyway* (the build isn't signed with Authenticode).
             * **Linux** — `.AppImage` (`chmod +x` and run) or `.deb` (`sudo apt install ./...deb`).
 
-            On first launch the launcher downloads the patched browser engine, Widevine CDM and a starter library of 220 device profiles from our CDN.  After that it boots straight to the workspace.
+            On first launch the launcher downloads the patched browser engine, Widevine CDM and a starter library of 220 device profiles from our CDN.  After that it boots straight to the workspace.  Auto-update packages and `latest.json` are published when the updater signing key is configured.
           files: dist/*
 
   # ---- the team server ----
