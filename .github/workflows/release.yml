@@ -21,7 +21,7 @@
 #   * the team server — shardbrowser-team-server-{linux-x64,linux-arm64,macos-arm64}.tar.gz
 #     and shardbrowser-team-server.exe (Windows x64), each holding the program
 #     under the name the launcher's guide runs; its image goes to
-#     ghcr.io/proxyshard/shardbrowser-team-server. Separate jobs: a failure
+#     ghcr.io/<repository-owner>/shardbrowser-team-server. Separate jobs: a failure
 #     there never holds the launcher's release back. Whatever of it built is
 #     attached and named in the notes; :latest moves only on a pushed vX.Y.Z tag.
 #
@@ -139,12 +139,13 @@ jobs:
         run: |
           # Presence only — never the values, which the log would keep.
           # The updater key signs the packages the launcher updates itself from
-          # (#161); createUpdaterArtifacts makes the build fail without it.
+          # (#161); without it the build still runs, with updater artifacts off.
           if [ -n "$UPDATER_KEY" ]; then
+            echo "updater=yes" >> "$GITHUB_OUTPUT"
             echo "UPDATER_KEY: set"
           else
-            echo "::error::TAURI_SIGNING_PRIVATE_KEY is not set: the launcher's update packages cannot be signed"
-            exit 1
+            echo "updater=no" >> "$GITHUB_OUTPUT"
+            echo "::notice::TAURI_SIGNING_PRIVATE_KEY is not set: building without updater packages"
           fi
           missing=""
           for name in CERT CERT_PASSWORD IDENTITY API_KEY API_ISSUER API_P8; do
@@ -172,16 +173,23 @@ jobs:
       # past the job's six-hour limit. Only the credentials for SIGNING are
       # given here; without the API key Tauri signs and leaves notarization
       # alone.
-      - name: Build Tauri bundle (signed)
-        if: runner.os == 'macOS' && steps.signing.outputs.apple == 'yes'
+      - name: Build Tauri bundle (signed, updater)
+        if: runner.os == 'macOS' && steps.signing.outputs.apple == 'yes' && steps.signing.outputs.updater == 'yes'
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        shell: bash
         run: npx tauri build --target ${{ matrix.target }}
+
+      - name: Build Tauri bundle (signed, no updater)
+        if: runner.os == 'macOS' && steps.signing.outputs.apple == 'yes' && steps.signing.outputs.updater != 'yes'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: npx tauri build --target ${{ matrix.target }} --config '{"bundle":{"createUpdaterArtifacts":false}}'
 
       # One submission, for the file people actually download. The .app inside
       # the image carries the same signature, and stapling the image is what
@@ -258,17 +266,21 @@ jobs:
             esac
           done
 
-      - name: Build Tauri bundle (unsigned)
-        if: runner.os != 'macOS' || steps.signing.outputs.apple != 'yes'
-        # The Tauri bundler skips codesign / signtool only when the signing env
-        # vars are UNSET — an empty string makes it import a cert and crash — so
-        # this step sets no Apple signing vars at all. On macOS it runs only when the
-        # signing secrets are missing, and the release notes assume a signed app.
-        # The updater key is another matter: every build signs its update packages.
+      - name: Build Tauri bundle (unsigned, updater)
+        if: (runner.os != 'macOS' || steps.signing.outputs.apple != 'yes') && steps.signing.outputs.updater == 'yes'
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: npx tauri build --target ${{ matrix.target }}
+
+      - name: Build Tauri bundle (unsigned, no updater)
+        if: (runner.os != 'macOS' || steps.signing.outputs.apple != 'yes') && steps.signing.outputs.updater != 'yes'
+        # The Tauri bundler skips codesign / signtool only when the signing env
+        # vars are UNSET — an empty string makes it import a cert and crash — so
+        # this step sets no Apple signing vars at all. On macOS it runs only when the
+        # signing secrets are missing, and the release notes assume a signed app.
+        # Without the updater key, update packages are left off.
+        run: npx tauri build --target ${{ matrix.target }} --config '{"bundle":{"createUpdaterArtifacts":false}}'
 
       - name: Collect bundles
         shell: bash
@@ -357,8 +369,17 @@ jobs:
           # GitHub turns spaces in asset names into dots: name them so here, and the URLs match.
           for f in *' '*; do [ -e "$f" ] && mv -v "$f" "${f// /.}"; done
           # The signatures go into latest.json, not onto the release page.
+          # A fork without the updater key has no signatures: publish the
+          # bundles, but leave latest.json out so the launcher keeps its
+          # current update endpoint instead of seeing a half-signed feed.
+          shopt -s nullglob
+          sig_files=(./*.sig)
+          if [ ${#sig_files[@]} -eq 0 ]; then
+            echo "::notice::no updater signatures; skipping latest.json"
+            exit 0
+          fi
           mkdir -p ../sigs
-          mv -v ./*.sig ../sigs/
+          mv -v "${sig_files[@]}" ../sigs/
           python3 - <<'PY'
           import datetime, json, os, sys, urllib.parse
           tag, repo = os.environ["TAG"], os.environ["REPO"]
@@ -528,7 +549,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
-          IMAGE: ghcr.io/proxyshard/shardbrowser-team-server
+          IMAGE: ghcr.io/${{ github.repository_owner }}/shardbrowser-team-server
           IMAGE_TAGGED: ${{ needs.team-server-manifest.result == 'success' }}
           IMAGE_VERSION: ${{ needs.team-server-manifest.outputs.version }}
           IMAGE_LATEST: ${{ needs.team-server-manifest.outputs.latest }}
@@ -601,7 +622,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE: ghcr.io/proxyshard/shardbrowser-team-server
+      IMAGE: ghcr.io/${{ github.repository_owner }}/shardbrowser-team-server
 
     steps:
       - name: Checkout
@@ -651,7 +672,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE: ghcr.io/proxyshard/shardbrowser-team-server
+      IMAGE: ghcr.io/${{ github.repository_owner }}/shardbrowser-team-server
     outputs:
       version: ${{ steps.tags.outputs.version }}
       latest: ${{ steps.tags.outputs.latest }}

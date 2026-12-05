@@ -1,7 +1,8 @@
-# ShardBrowser MCP server
+# Browser launcher MCP server
 
 An [MCP](https://modelcontextprotocol.io) server that lets an AI client
-(Claude Desktop, Cursor, …) drive the **ShardBrowser Launcher**:
+(Claude Desktop, Cursor, …) drive the **Browser Profile Launcher** (the
+historical name is **ShardBrowser Launcher**):
 
 - the local automation **HTTP API** — create/edit/launch/close profiles,
   manage proxies, fingerprints, folders and cookies;
@@ -14,11 +15,23 @@ only downloads the source for you (**Settings → MCP server → Download MCP
 server**, pick a folder). You then install deps and register it with your
 MCP client.
 
+### Engine support
+
+The launcher is being generalized to multiple browser engines. The browser
+tools in this server currently use **CDP via patchright**, so they work with the
+current **ShardBrowser** (Chromium) engine. **Camoufox** is planned and uses
+WebDriver BiDi through Firefox's Remote Agent and Playwright; its browser tools
+are not available in this server yet. Profile, proxy, folder, cookie and
+automation-project tools are launcher-side and remain engine-neutral.
+
+The `SHARDX_*` environment variable names are kept for compatibility with
+existing configurations.
+
 ### 1. Install deps
 
-`connectOverCDP` only *connects* to the already-running ShardBrowser profile, so
-patchright's own Chromium is never needed — install with the browser
-download skipped to keep `node_modules` small:
+`connectOverCDP` only *connects* to the already-running profile of the current
+CDP engine, so patchright's own Chromium is never needed — install with the
+browser download skipped to keep `node_modules` small:
 
 ```bash
 cd <downloaded>/mcp
@@ -71,7 +84,8 @@ MCP_HTTP_PORT=40326 SHARDX_API=http://127.0.0.1:40325 SHARDX_TOKEN=… node inde
   reports it; a page measures it by timing `requestAnimationFrame`, so leaving
   it out is not neutral: the engine then claims 60, what most machines report,
   rather than the host's own screen.
-- `start_profile(id, headless?)` → returns the CDP endpoint. The call waits up
+- `start_profile(id, headless?)` → returns the CDP endpoint for the current
+  ShardBrowser adapter. The call waits up
   to 30s for it; if it still has none, `cdp` is null and `cdp_error` says why.
   `stop_profile(id)`, `list_running`
 - `list_proxies`, `add_proxy`, `delete_proxy`
@@ -106,7 +120,7 @@ work whether or not a profile is running:
   `remove_automation_module(id)` — WebAssembly modules, each contributing
   blocks under the kind `module:<module id>:<block>`
 
-**Browser (CDP via patchright)** — auto-starts the profile (CDP, optional
+**Browser (CDP via patchright; ShardBrowser only)** — auto-starts the profile (CDP, optional
 headless) if it isn't running; actions target the profile's *active* tab:
 
 - Navigation: `browser_navigate(url, headless?)`, `browser_back`,

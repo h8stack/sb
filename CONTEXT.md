@@ -1,6 +1,8 @@
-# ShardBrowser Launcher
+# Browser Profile Launcher
 
-Desktop app for managing anti-detect browser identities: creating them, binding proxies, editing fingerprints and launching them in the patched engine.
+Desktop app for managing isolated browser identities across pluggable
+anti-detect engines: creating profiles, binding proxies, editing engine-specific
+fingerprints and launching them in the selected browser engine.
 
 ## Language
 
@@ -13,8 +15,18 @@ One live Engine process running a Profile. Starting a Profile opens a Session; s
 _Avoid_: Browser, instance, window
 
 **Engine**:
-The patched Chromium build that ShardBrowser downloads and launches Profiles in.
+The browser runtime a Profile launches in. The current build uses ShardBrowser; Camoufox is planned. The launcher downloads or resolves the engine, then hands the profile to its engine adapter.
 _Avoid_: Browser, Chrome, core
+
+**Engine adapter**:
+The boundary that translates a launcher Profile into one engine's launch options, starts and stops its process, exposes its debugging transport and reports its capabilities. It keeps engine-specific rules out of generic profile, proxy, team and automation code.
+_Avoid_: Driver, backend, plugin
+
+**Engine capability**:
+Something a selected engine can or cannot do, such as CDP or WebDriver BiDi debugging, Chromium extensions, Firefox add-ons, cookie encryption, mobile identities or the Motion domain. The UI follows capabilities, not engine names.
+
+**Debug transport**:
+The protocol a surface uses to drive a running browser: Chrome DevTools Protocol for ShardBrowser, WebDriver BiDi for Camoufox. It is engine-specific and must sit behind the adapter boundary.
 
 ## Organizing Profiles
 
@@ -63,13 +75,13 @@ _Avoid_: Duplicate, clone
 How the glossary reaches the screen. The lines marked *checked* have a rule in `scripts/lib/copy-rules.mjs`, run by `npm run check:i18n`.
 
 - **Case.** Sentence case in every string: buttons, menu items, titles, Cmd+K commands. Glossary nouns are common nouns in running text ("Save as view", "Move to folder", "All profiles", "3 profiles"). Three places keep a capital because the screen names them that way: **Trash**, **Settings**, **Peek**. *Checked.*
-- **Browser and browser engine.** "Browser" is the window a Profile opens ("Open the browser"). "Browser engine" is what ShardBrowser downloads and updates (the Engine above). Never "core". *Checked.*
+- **Browser and browser engine.** "Browser" is the window a Profile opens ("Open the browser"). "Browser engine" is the runtime the launcher downloads or resolves for the selected Profile. Never "core". *Checked.*
 - **Fingerprint.** Always "fingerprint", never "template" ("Fingerprint", "Pick a library fingerprint"). "Template" names a Profile template only, in its own keys (`templates.*`). *Checked.*
 - **This computer.** The user's own machine is "this computer" and its screen "this computer's screen"; never "this machine", "your machine" or "the host". *Checked.*
 - **Local API.** The local HTTP API is the "Local API", so it doesn't clash with the Automation page (Projects). *Checked.*
 - **Help.** One line of help per control; the rest goes to docs behind "Learn more about {topic}", never a bare "Learn more". *Checked.*
-- **Spelling and punctuation.** US English. Curly quotes and apostrophes. An ellipsis only on a command that asks for more before it acts. No arrows or check marks in labels. No middle dot anywhere, in English, Chinese, Russian or the What's new notes. Full plural templates. *Checked.*
-- **Chinese.** 配置 Profile, 代理 proxy, 回收站 Trash, 文件夹 Folder, 标签 Tag, 视图 View, 指纹 fingerprint, 模板 Profile template, 预览 Peek, 置顶 Pin, 订单 order, 国家/地区 country; 你, never 您. The What's new notes are English; the Chinese dialog says so in one line (`whatsNew.englishOnly`). *Checked.*
+- **Spelling and punctuation.** US English. Curly quotes and apostrophes. An ellipsis only on a command that asks for more before it acts. No arrows or check marks in labels. No middle dot anywhere, in English, Chinese or Russian. Full plural templates. *Checked.*
+- **Chinese.** 配置 Profile, 代理 proxy, 回收站 Trash, 文件夹 Folder, 标签 Tag, 视图 View, 指纹 fingerprint, 模板 Profile template, 预览 Peek, 置顶 Pin, 订单 order, 国家/地区 country; 你, never 您. *Checked.*
 - **Russian.** профиль Profile, прокси proxy (it never changes form), Корзина Trash (a capital К mid-sentence too), папка Folder, тег Tag, сохранённый фильтр View (the sidebar group and the Settings tab are Сохранённые фильтры; never представление), отпечаток fingerprint (never шаблон), шаблон Profile template, быстрый просмотр Peek, закрепить and открепить Pin and Unpin, заказ order, движок браузера browser engine (never ядро), резидентские прокси residential proxies (never резидентные). Verbs: Запустить and Остановить for Start and Stop, Назначить for Assign, Убрать for Remove, Удалить for Delete. «вы», lowercase, never «ты»; quotes are «ёлочки». A count's word takes three forms, written where the word goes as `{n|профиль|профиля|профилей}` (one, few, many); the number in `n` picks one, so the English `…One` and plural keys still work for 21 and 22. *Checked.*
 
 ### UI verbs

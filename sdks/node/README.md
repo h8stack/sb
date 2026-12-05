@@ -1,9 +1,14 @@
 # @proxyshard/shardx (Node)
 
-Self-contained Node/TypeScript SDK for the **ShardBrowser anti-detect
-browser**.
+Self-contained Node/TypeScript SDK for the **ShardBrowser engine**, the current
+engine adapter of the multi-engine **Browser Profile Launcher**.
 
-ShardBrowser is a free, open-source project. It works with any HTTP/SOCKS5 proxy. Disclosure: the maintainers also work as contractors for ShardX, a proxy provider. ShardX does not own or fund this project.
+> This SDK is engine-specific: it downloads and drives ShardBrowser, not other
+> engines such as Camoufox. The launcher's Local API is the engine-neutral
+> control surface.
+
+The SDK and the ShardBrowser engine are licensed separately. Check the package
+license and the engine's own terms before redistribution.
 
 Does **not** depend on the desktop launcher. On first use it downloads
 the patched Chromium 158 engine and the 220-profile fingerprint library
