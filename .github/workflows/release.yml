@@ -107,6 +107,13 @@ jobs:
           restore-keys: |
             ${{ matrix.label }}-cargo-
 
+      # The Cargo cache carries `src-tauri/target`, bundles included. Tauri
+      # writes versioned names there and does not remove the old ones, so a
+      # stale `.msi`, `.deb` or `.rpm` would be collected beside the new build.
+      - name: Drop bundles left by the cache
+        shell: bash
+        run: rm -rf "src-tauri/target/${{ matrix.target }}/release/bundle"
+
       # Tauri needs WebKitGTK + a few X libs on Linux; nothing extra on
       # mac / windows runners.
       - name: Install Linux build deps
