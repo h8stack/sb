@@ -25,7 +25,7 @@ const answers = (page: Page) =>
     const c = (window as unknown as M).__shardxMock.calls;
     return { confirmed: c.app_quit_confirmed ?? 0, cancelled: c.app_quit_cancelled ?? 0 };
   });
-const question = (page: Page) => page.getByRole("dialog", { name: "Quit ShardBrowser?" });
+const question = (page: Page) => page.getByRole("dialog", { name: "Quit ScBrowser?" });
 const call = (page: Page, cmd: string, args: Record<string, unknown>) =>
   page.evaluate(([c, a]) => {
     const w = window as unknown as M;
@@ -57,7 +57,7 @@ test("Quit names the team and synced profiles open here; Cancel stays, Save and 
 
   await requestQuit(page);
   await expect(question(page)).toBeVisible();
-  await expect(question(page)).toContainText("These profiles are open here. ShardBrowser saves each one and closes it before it quits.");
+  await expect(question(page)).toContainText("These profiles are open here. ScBrowser saves each one and closes it before it quits.");
   const items = question(page).locator("[data-confirm-items] li");
   // In the order they opened: Amazon US seller was running first.
   await expect(items).toHaveText([
@@ -84,7 +84,7 @@ test("unsaved changes are asked first, then the open profiles", async ({ page })
   });
   await requestQuit(page);
   await page.getByRole("alertdialog", { name: "Save changes to Fake?" }).getByRole("button", { name: "Don’t save" }).click();
-  await expect(question(page)).toContainText("This profile is open here. ShardBrowser saves it and closes it before it quits.");
+  await expect(question(page)).toContainText("This profile is open here. ScBrowser saves it and closes it before it quits.");
   await expect(question(page).locator("[data-confirm-items] li")).toHaveText(["FB Ads 01Will be saved to “Ads team” and closed"]);
   await question(page).getByRole("button", { name: "Save and quit" }).click();
   await expect.poll(() => answers(page)).toEqual({ confirmed: 1, cancelled: 0 });

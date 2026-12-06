@@ -22,7 +22,7 @@ pub const SDK_VERSION: &str = env!("CARGO_PKG_VERSION");
 /// Version manifest (GitHub raw) — one tiny GET yields every archive's current
 /// etag, so we never poll R2/S3 (no per-archive HEAD).
 pub const MANIFEST_URL: &str =
-    "https://raw.githubusercontent.com/ProxyShard/ShardBrowser/main/runtime.json";
+    "https://raw.githubusercontent.com/h8stack/sb/main/runtime.json";
 
 const FINGERPRINTS_KEY: &str = "ShardX-Fingerprints.zip";
 const FINGERPRINTS_TOP_DIR: &str = "shardx-fingerprints";

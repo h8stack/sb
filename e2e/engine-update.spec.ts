@@ -148,7 +148,7 @@ test("busy: Stop 2 profiles and update asks with their names, and the update fin
 test("busy: a profile left from before, or one starting, is said in words", async ({ page }) => {
   await knobs(page, { ...UPDATE, __shardxMockEngineFail: "busy", __shardxMockEngineBusy: 1, __shardxMockEngineBusyKind: "untracked" });
   await open(page);
-  await expect(banner(page)).toContainText("It finishes once the running profile closes. If no profile shows as running, one was left running when ShardBrowser last closed: end it in the system’s task manager or restart this computer.");
+  await expect(banner(page)).toContainText("It finishes once the running profile closes. If no profile shows as running, one was left running when ScBrowser last closed: end it in the system’s task manager or restart this computer.");
   await setKnobs(page, { __shardxMockEngineBusyKind: "starting" });
   // Read from `starting`, not from the message's words.
   const failed = (starting: number, message: string) => page.evaluate((e) => (window as unknown as Mock).__shardxMock.emit("runtime:failed", e), {
@@ -257,8 +257,8 @@ test("a first install refused for the launcher's version says so in words", asyn
   await openApp(page);
   await appModule(page, "/src/shared/lib/errors.ts", "__e");
   const said = (m: string) => page.evaluate((m) => (window as unknown as { __e: { explainError(e: unknown): string } }).__e.explainError(m), m);
-  expect(await said("This engine build needs ShardBrowser Launcher 2.2.0 or newer — you are on 2.0.3. Update the launcher first."))
-    .toBe("This browser engine needs ShardBrowser 2.2.0 or newer, and this is 2.0.3. Update ShardBrowser first.");
+  expect(await said("This engine build needs ScBrowser 2.2.0 or newer — you are on 2.0.3. Update the launcher first."))
+    .toBe("This browser engine needs ScBrowser 2.2.0 or newer, and this is 2.0.3. Update ScBrowser first.");
   expect(await said("Host platform has no published ShardBrowser engine archive")).toBe("There’s no browser engine for this computer’s system yet.");
 });
 

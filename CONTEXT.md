@@ -1,10 +1,15 @@
-# Browser Profile Launcher
+# ScBrowser
 
 Desktop app for managing isolated browser identities across pluggable
 anti-detect engines: creating profiles, binding proxies, editing engine-specific
 fingerprints and launching them in the selected browser engine.
 
 ## Language
+
+**ScBrowser**:
+The desktop launcher product in this repository. It owns profiles, proxies,
+folders, teams, automation and the local control surfaces, and starts the
+selected engine. _Avoid_: ShardBrowser (that is the engine, not the app)
 
 **Profile**:
 A saved browser identity: fingerprint, proxy binding, cookies and storage, launched on demand.
@@ -15,7 +20,7 @@ One live Engine process running a Profile. Starting a Profile opens a Session; s
 _Avoid_: Browser, instance, window
 
 **Engine**:
-The browser runtime a Profile launches in. The current build uses ShardBrowser; Camoufox is planned. The launcher downloads or resolves the engine, then hands the profile to its engine adapter.
+The browser runtime a Profile launches in. The current engine is ShardBrowser; Camoufox is planned. The launcher downloads or resolves the engine, then hands the profile to its engine adapter.
 _Avoid_: Browser, Chrome, core
 
 **Engine adapter**:

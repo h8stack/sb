@@ -17,8 +17,8 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
 
 # glibc and nothing else: no shell, no package manager.
 FROM gcr.io/distroless/cc-debian12:nonroot
-LABEL org.opencontainers.image.source="https://github.com/ProxyShard/ShardBrowser" \
-      org.opencontainers.image.description="ShardBrowser team server" \
+LABEL org.opencontainers.image.source="https://github.com/h8stack/sb" \
+      org.opencontainers.image.description="ScBrowser team server" \
       org.opencontainers.image.licenses="MIT"
 COPY --from=build /out/shardbrowser-team-server /usr/local/bin/shardbrowser-team-server
 # Owned by the user the server runs as; a new named volume starts as a copy of it.

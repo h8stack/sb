@@ -1,4 +1,4 @@
-<h1 align="center">Browser Profile Launcher</h1>
+<h1 align="center">ScBrowser</h1>
 
 <p align="center">
   <strong>A local-first desktop launcher for isolated browser profiles, proxies and automation.</strong><br>
@@ -15,16 +15,16 @@
   <a href="../../releases">Releases</a>
 </p>
 
-> **Project status.** The current default engine is **ShardBrowser** (Chromium 158).
-> **Camoufox** (Firefox/Gecko) support is planned. The launcher's profile store,
-> proxy management, folders, tags, teams, automation projects and control
-> surfaces are designed to stay engine-neutral; browser capabilities are exposed
-> through an engine adapter.
+> **Project status.** **ScBrowser** is the desktop launcher. The current default
+> engine is **ShardBrowser** (Chromium 158). **Camoufox** (Firefox/Gecko) support
+> is planned. The launcher's profile store, proxy management, folders, tags,
+> teams, automation projects and control surfaces are designed to stay
+> engine-neutral; browser capabilities are exposed through an engine adapter.
 >
 > The historical package name `shardx-launcher`, the data folder
-> `shardx-launcher`, and release artifacts named `ShardBrowser Launcher` are
-> kept for compatibility. They do not mean the launcher is limited to that
-> engine.
+> `shardx-launcher`, the crate and service names `shardbrowser-*`, and release
+> artifacts from before the rename named `ShardBrowser Launcher` are kept for
+> compatibility. New releases use the `ScBrowser` name.
 
 This is a desktop control plane, not another browser fork. It keeps isolated
 browser identities, binds each one to a proxy, and starts the chosen engine on
@@ -168,20 +168,19 @@ engine, unless a bullet says otherwise.
 
 ### Option A: download a release
 
-Download the build for your OS from [Releases](../../releases). Current release
-artifacts still use the `ShardBrowser-Launcher` name; that is the compatibility
-name for this launcher.
+Download the build for your OS from [Releases](../../releases). Release
+artifacts use the `ScBrowser` name.
 
 * **macOS:** current builds are **unsigned** and not notarized. Gatekeeper
   blocks the first launch; open **System Settings → Privacy & Security** and
   choose **Open Anyway**, or run
-  `xattr -dr com.apple.quarantine "/Applications/ShardBrowser Launcher.app"`.
+  `xattr -dr com.apple.quarantine "/Applications/ScBrowser.app"`.
   The published `.dmg` targets Apple Silicon (`aarch64`) only.
 * **Windows:** builds are not Authenticode-signed, so SmartScreen may show
   *"Windows protected your PC"*. Choose **More info → Run anyway**.
 * **Linux:** for `.AppImage`, run
-  `chmod +x ShardBrowser-Launcher.AppImage && ./ShardBrowser-Launcher.AppImage`.
-  For `.deb`, run `sudo apt install ./ShardBrowser-Launcher.deb`.
+  `chmod +x ScBrowser_*.AppImage && ./ScBrowser_*.AppImage`.
+  For `.deb`, run `sudo apt install ./ScBrowser_*.deb`.
 
 ### Linux system dependencies
 
@@ -384,12 +383,12 @@ docker run -d --name shardbrowser-team --restart unless-stopped \
   -p 8787:8787 -v shardbrowser-team:/data \
   -e SHARDBROWSER_TEAM_NAME='My team' \
   -e SHARDBROWSER_TEAM_BIND=0.0.0.0:8787 -e SHARDBROWSER_TEAM_DATA_DIR=/data \
-  ghcr.io/<your-github-owner>/shardbrowser-team-server:latest
+  ghcr.io/h8stack/shardbrowser-team-server:latest
 docker logs shardbrowser-team
 ```
 
-The release workflow publishes the image under the repository owner. Replace
-`<your-github-owner>` with that owner.
+The release workflow publishes the image under the repository owner. A fork
+that publishes its own image uses its owner there instead.
 
 Or download `shardbrowser-team-server` for Linux x64/arm64, macOS arm64 or
 Windows x64 from [Releases](../../releases) and run it:
@@ -425,7 +424,7 @@ prefix. The launcher and team features are engine-neutral.
 ## Architecture
 
 ```text
-Desktop UI (React + Tauri)
+ScBrowser desktop UI (React + Tauri)
         │
         ├── Local HTTP API ── MCP server ── external clients
         │

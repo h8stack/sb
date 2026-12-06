@@ -33,7 +33,7 @@ SDK_VERSION = "2.1.8"
 # Version manifest (GitHub raw) — one tiny GET tells us every archive's current
 # etag, so we never poll R2/S3 (no per-archive HEAD). Updated archives are then
 # pulled from PUB_BASE only when their etag changed.
-MANIFEST_URL = "https://raw.githubusercontent.com/ProxyShard/ShardBrowser/main/runtime.json"
+MANIFEST_URL = "https://raw.githubusercontent.com/h8stack/sb/main/runtime.json"
 
 # Default cache: ~/Library/Application Support/shardx-sdk (mac),
 # %LOCALAPPDATA%\shardx-sdk (win), ~/.cache/shardx-sdk (linux).

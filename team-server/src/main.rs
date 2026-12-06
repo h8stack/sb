@@ -1,4 +1,4 @@
-//! ShardBrowser team server — the binary: its setup from the environment,
+//! ScBrowser team server — the binary: its setup from the environment,
 //! then [`Server::serve`] until Ctrl-C.
 //!
 //! * `SHARDBROWSER_TEAM_DATA_DIR` — the directory holding `team.sqlite` and

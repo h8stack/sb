@@ -1,8 +1,7 @@
 # Shardx UI Kit
 
-A React + **Tailwind CSS v4** component library shared by the Browser Profile
-Launcher and the ProxyShard dashboard. The copy in the launcher repo is canonical (ADR
-0001). Every component is **light / dark theme aware** and lives in its own
+A React + **Tailwind CSS v4** component library for ScBrowser. The copy in the
+launcher repo is canonical (ADR 0001). Every component is **light / dark theme aware** and lives in its own
 folder. The design tokens live in code, in
 [`src/styles/tokens.css`](./src/styles/tokens.css): that file is the source of
 truth, not a design file.

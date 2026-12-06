@@ -21,7 +21,7 @@ export type Settings = {
   helper_enabled?: boolean;
   /** Which field kinds it reacts to. Empty means all of them. */
   helper_triggers?: string[];
-  /** Profile's camera is ShardBrowser's rather than the machine's. */
+  /** Profile's camera is ScBrowser's rather than the machine's. */
   camera_enabled?: boolean;
   /** Windows start without the engine's idle extras (`--shardx-lean`). */
   lean_windows?: boolean;

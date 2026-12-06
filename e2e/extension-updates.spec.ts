@@ -200,7 +200,7 @@ test.describe("waiting for profiles", () => {
   test("the launcher itself busy: no profiles to stop, only Cancel", async ({ page }) => {
     await records(page, { ublock: { ...WAITING, waiting_on: [] } });
     await openApp(page, { section: "extensions" });
-    await expect(badge(page, "ublock")).toHaveText("Will update when ShardBrowser is free");
+    await expect(badge(page, "ublock")).toHaveText("Will update when ScBrowser is free");
     expect((await (await menuOf(page, "ublock")).getByRole("menuitem").allTextContents()).map((s) => s.trim())).toEqual(["Cancel update", "Open in Web Store", "Remove extension"]);
   });
 });
@@ -517,7 +517,7 @@ test.describe("elsewhere", () => {
     await openApp(page, { section: "settings" });
     const row = page.locator("[data-setting='ext-update-check']");
     await expect(row).toContainText("Check the Web Store for extension updates");
-    await expect(row.locator("[data-setting-help]")).toHaveText("Every 5 hours, from this computer’s IP, not through profile proxies.");
+    await expect(row.locator("[data-setting-help]")).toHaveText("Every 5 hours, through the Web Store proxy below. Without one, no check is made.");
     const sw = row.getByRole("switch");
     await expect(sw).toBeChecked();
     await sw.click();
@@ -604,11 +604,11 @@ test.describe("states that say what to do", () => {
     await expect(badge(page, "ublock")).toHaveText("The version from the Web Store would change its ID here, so it wasn’t applied");
   });
 
-  test("waiting on ShardBrowser itself: what it is busy with, on hover", async ({ page }) => {
+  test("waiting on ScBrowser itself: what it is busy with, on hover", async ({ page }) => {
     await records(page, { ublock: { state: "waiting", latest: "2025.2.1.900", waiting_on: [], ready_since: NOW_S - 600 } });
     await openApp(page, { section: "extensions" });
     await badge(page, "ublock").hover();
-    await expect(page.getByRole("tooltip")).toHaveText(/^ShardBrowser is moving its data, switching spaces or updating the browser engine\. It goes in once that ends\. Ready since .+\.$/);
+    await expect(page.getByRole("tooltip")).toHaveText(/^ScBrowser is moving its data, switching spaces or updating the browser engine\. It goes in once that ends\. Ready since .+\.$/);
   });
 
   test("a profile that closes shortens the wait on the card", async ({ page }) => {

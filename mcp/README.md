@@ -1,8 +1,7 @@
-# Browser launcher MCP server
+# ScBrowser MCP server
 
 An [MCP](https://modelcontextprotocol.io) server that lets an AI client
-(Claude Desktop, Cursor, …) drive the **Browser Profile Launcher** (the
-historical name is **ShardBrowser Launcher**):
+(Claude Desktop, Cursor, …) drive **ScBrowser**:
 
 - the local automation **HTTP API** — create/edit/launch/close profiles,
   manage proxies, fingerprints, folders and cookies;

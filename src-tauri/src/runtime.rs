@@ -24,7 +24,7 @@ const PUB_BASE: &str = "https://pub-e57a7c60f6934eb09a6600bf2fc59cdc.r2.dev";
 /// Version manifest (GitHub raw) — one tiny GET yields every archive's current
 /// etag, so install/status checks never poll R2/S3 per-archive.
 const MANIFEST_URL: &str =
-    "https://raw.githubusercontent.com/ProxyShard/ShardBrowser/main/runtime.json";
+    "https://raw.githubusercontent.com/h8stack/sb/main/runtime.json";
 /// Whole-request budget for that GET. The window's first paint waits on
 /// `runtime_status`, so being offline has to mean a quick "no manifest" instead
 /// of a request the OS lets hang — a network that accepts the connection and
@@ -32,7 +32,7 @@ const MANIFEST_URL: &str =
 /// Kept short on purpose: giving up early only costs this launch its update
 /// check, while waiting costs the operator a launcher that looks stuck.
 const MANIFEST_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(4);
-const LAUNCHER_RELEASE_REPO: &str = "ProxyShard/ShardBrowser";
+const LAUNCHER_RELEASE_REPO: &str = "h8stack/sb";
 /// Chromium version baked into the current bundle (used for Mac Framework path).
 pub const CHROMIUM_VERSION: &str = "158.0.8127.88";
 
@@ -1742,7 +1742,7 @@ pub async fn runtime_install(window: Window, force: bool) -> Result<RuntimeStatu
     // Refused rather than installed: this build could not configure it.
     if engine_needs_newer_launcher(&manifest) {
         return Err(format!(
-            "This engine build needs ShardBrowser Launcher {} or newer — you are on {}. Update the launcher first.",
+            "This engine build needs ScBrowser {} or newer — you are on {}. Update the launcher first.",
             manifest.min_launcher_version.as_deref().unwrap_or("?"),
             launcher_version(),
         ));

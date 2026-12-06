@@ -18,7 +18,7 @@ test("with 12 Folders and 5 pinned at 1280 x 800 every page link is on screen", 
 
 test("the sidebar's version opens Settings > About", async ({ page }) => {
   await openApp(page);
-  await page.getByRole("button", { name: /ShardBrowser v\d/ }).click();
+  await page.getByRole("button", { name: /ScBrowser v\d/ }).click();
   await expect(page.getByRole("tablist", { name: "Settings sections" }).getByRole("tab", { name: "About" })).toHaveAttribute("aria-selected", "true");
 });
 

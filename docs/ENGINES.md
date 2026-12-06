@@ -1,5 +1,8 @@
 # Browser engines and adapters
 
+**ScBrowser** is the desktop launcher. **ShardBrowser** is the current engine it
+runs; the two names are not interchangeable.
+
 The launcher is a control plane for browser profiles. A browser engine is the
 runtime that actually opens a profile. The launcher must not encode one engine's
 assumptions in its profile store, proxy layer, team features or UI.

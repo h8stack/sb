@@ -43,7 +43,7 @@ test("in the real macOS window a 38 px strip holds the traffic lights and the ma
   await page.addInitScript(() => { (window as unknown as { isTauri: boolean }).isTauri = true; });
   await openApp(page);
   const mark = page.locator("aside [data-brand]");
-  await expect(mark).toContainText("ShardBrowser");
+  await expect(mark).toContainText("ScBrowser");
   const box = (await mark.boundingBox())!;
   // The panels start below a 38 px title strip that holds the lights
   // (trafficLightPosition 14,21); the mark is not pushed right of them.

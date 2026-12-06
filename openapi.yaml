@@ -1,10 +1,10 @@
 openapi: 3.0.3
 
 info:
-  title: ShardBrowser Launcher — Automation API
+  title: ScBrowser — Automation API
   version: "0.1.0"
   description: |
-    Local HTTP API for automating the ShardBrowser anti-detect browser launcher:
+    Local HTTP API for automating the ScBrowser anti-detect browser launcher:
     generate fingerprints, create/launch/close profiles, and obtain a Chrome
     DevTools Protocol (CDP) WebSocket endpoint to drive a launched profile
     with Puppeteer / Playwright.

@@ -1,4 +1,4 @@
-// ShardBrowser Launcher — Tauri backend.
+// ScBrowser — Tauri backend.
 
 mod profile_icon;
 mod platform_version;
@@ -1106,7 +1106,7 @@ async fn automation_fleet_window(app: tauri::AppHandle) {
         return;
     }
     let built = WebviewWindowBuilder::new(&app, "fleet", WebviewUrl::App("index.html#/?fleet=1".into()))
-        .title("ShardBrowser Fleet")
+        .title("ScBrowser Fleet")
         .inner_size(460.0, 420.0)
         .min_inner_size(360.0, 240.0)
         .always_on_top(true)
@@ -2014,7 +2014,7 @@ fn open_sync_panel(app: &tauri::AppHandle, group: &str) {
     }
     let url = format!("index.html#/?syncPanel={group}");
     let built = WebviewWindowBuilder::new(app, "sync-panel", WebviewUrl::App(url.into()))
-        .title("ShardBrowser Sync")
+        .title("ScBrowser Sync")
         .inner_size(360.0, 168.0)
         .resizable(true)
         .min_inner_size(280.0, 120.0)
@@ -3205,7 +3205,7 @@ pub fn run() {
                     #[cfg(target_os = "macos")]
                     let builder = builder.icon_as_template(true);
                     builder
-                        .tooltip("ShardBrowser Launcher")
+                        .tooltip("ScBrowser")
                         .menu(&menu)
                         // macOS opens the menu on any click (the tray library keeps it attached),
                         // as menu bar extras do there; elsewhere a left click shows the window.

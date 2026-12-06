@@ -351,7 +351,7 @@ const busyMessage = (n: number) => {
     : n > 1 ? `The engine update is ready, but ${n} profiles are still running on the current engine. Close them and try again.`
       : "The engine update is ready, but 1 browser process is still running from the engine folder. Close it (or restart the computer) and try again.";
   return kind === "untracked" && n > 0
-    ? `${said} If ShardBrowser shows none running, one is left from an earlier session: end it in Task Manager (Activity Monitor on a Mac) or restart the computer.`
+    ? `${said} If ScBrowser shows none running, one is left from an earlier session: end it in Task Manager (Activity Monitor on a Mac) or restart the computer.`
     : said;
 };
 const ENGINE_STOPS: Record<Exclude<EngineStage, "busy">, string> = {
@@ -359,7 +359,7 @@ const ENGINE_STOPS: Record<Exclude<EngineStage, "busy">, string> = {
   download: "Downloading the engine failed (error decoding response body). The engine you have was not touched.",
   extract: "Unpacking the engine update failed (invalid zip header). The engine you have was not touched.",
   verify: "The unpacked engine update is missing ShardX.app/Contents/MacOS/ShardX; an antivirus may have removed it. Allow the engine folder and try again. The engine you have was not touched.",
-  swap: "The engine folder is in use and could not be replaced (Access is denied. (os error 5)). Close every browser window that ShardBrowser opened, and any program that has that folder open, then try again. The update is kept.",
+  swap: "The engine folder is in use and could not be replaced (Access is denied. (os error 5)). Close every browser window that ScBrowser opened, and any program that has that folder open, then try again. The update is kept.",
 };
 
 const DATA_ROOT = "/Users/you/Library/Application Support/com.proxyshard.shardx";
@@ -470,7 +470,7 @@ export const handlers: Record<string, Handler> = {
     ctx.emit("runtime:done");
     return handlers.runtime_status({}, ctx);
   },
-  launcher_update_check: () => ({ current: "2.0.3", latest: "2.0.3", update_available: false, release_url: "https://github.com/ProxyShard/ShardBrowser/releases/latest" }),
+  launcher_update_check: () => ({ current: "2.0.3", latest: "2.0.3", update_available: false, release_url: "https://github.com/h8stack/sb/releases/latest" }),
   // `window.__shardxMockLauncherOffer = { current, version, installable, release_url }` stands in for a newer
   // launcher; the download counts up, and Apply leaves `window.__shardxMockLauncherApplied` set.
   launcher_update_offer: () => (window as { __shardxMockLauncherOffer?: unknown }).__shardxMockLauncherOffer ?? null,
@@ -1292,7 +1292,7 @@ export const handlers: Record<string, Handler> = {
 
   // ---- Tauri plugins ------------------------------------------------------------
   "plugin:app|version": () => "2.0.3",
-  "plugin:app|name": () => "ShardBrowser Launcher",
+  "plugin:app|name": () => "ScBrowser",
   "plugin:app|tauri_version": () => "2.5.0",
   "plugin:dialog|open": ({ options }) => {
     const o = options ?? {};

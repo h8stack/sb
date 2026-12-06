@@ -476,5 +476,5 @@ sdk.runtime.install(force=True)
 
 MIT (this SDK). The Chromium-fork engine binary downloaded at runtime
 is a closed-source product — see the
-[main repo](https://github.com/ProxyShard/ShardBrowser) for engine
+[main repo](https://github.com/h8stack/sb) for engine
 licensing.

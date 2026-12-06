@@ -8,8 +8,7 @@ A local-first desktop launcher for isolated browser profiles, proxies,
 automation and teams. It is **not a browser fork**. A browser engine opens the
 profiles; the launcher owns the workspace around it.
 
-The project is being generalized from a ShardBrowser-only launcher into a
-multi-engine launcher:
+The desktop product is **ScBrowser**. The engine it runs is a separate thing:
 
 - **ShardBrowser** (Chromium 158) is the current, fully wired engine.
 - **Camoufox** (Firefox/Gecko) is planned and is **not implemented yet**.
@@ -23,12 +22,14 @@ Historical names are compatibility, not scope:
 
 - package name `shardx-launcher`
 - data directory `shardx-launcher`
-- release artifacts named `ShardBrowser Launcher`
+- crate and service names `shardbrowser-*`
+- releases before the rename were named `ShardBrowser Launcher`
 - MCP environment variables `SHARDX_API` / `SHARDX_TOKEN`
 - team-server environment variables `SHARDBROWSER_TEAM_*`
 
 Generic UI and docs should say **profile**, **browser**, **engine** and
-**launcher**, not a specific engine brand.
+**launcher**, not a specific engine brand. The launcher's own name is
+**ScBrowser**; **ShardBrowser** is the current engine, not the app.
 
 ## Read first
 

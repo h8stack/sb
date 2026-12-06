@@ -20,7 +20,7 @@ export const SDK_VERSION = "2.1.8";
 // Version manifest (GitHub raw) — one tiny GET yields every archive's current
 // etag, so we never poll R2/S3 (no per-archive HEAD). Changed archives are then
 // pulled from PUB_BASE.
-export const MANIFEST_URL = "https://raw.githubusercontent.com/ProxyShard/ShardBrowser/main/runtime.json";
+export const MANIFEST_URL = "https://raw.githubusercontent.com/h8stack/sb/main/runtime.json";
 
 export function defaultCacheDir(): string {
   const plat = osPlatform();

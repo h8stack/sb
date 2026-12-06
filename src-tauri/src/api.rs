@@ -1,4 +1,4 @@
-// Local automation HTTP API (axum) for ShardBrowser Launcher.
+// Local automation HTTP API (axum) for ScBrowser.
 // 127.0.0.1:<api_port>; every endpoint except /health requires Bearer JWT (HS256).
 
 use std::sync::{OnceLock, RwLock};

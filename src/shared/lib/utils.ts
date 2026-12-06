@@ -137,7 +137,7 @@ export function daysUntil(unixSecs: number): number {
 export const UTM_QS = "utm_source=shardx&utm_medium=referral&utm_campaign=shardx-launcher";
 export const withUtm = (url: string) => url + (url.includes("?") ? "&" : "?") + UTM_QS;
 
-export const GH_REPO_URL = "https://github.com/ProxyShard/ShardBrowser";
+export const GH_REPO_URL = "https://github.com/h8stack/sb";
 
 /// The Accept-Language header Chrome sends for a language (#214).
 export function deriveAcceptLanguage(loc: string): string {

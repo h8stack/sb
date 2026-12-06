@@ -43,9 +43,9 @@ pub fn resolve_binary() -> Result<PathBuf> {
 }
 
 /// Why a launch is refused while the data lock (migrate.rs) is held.
-pub const LOCKED: &str = "ShardBrowser is moving or resetting its data. Try again when that finishes.";
+pub const LOCKED: &str = "ScBrowser is moving or resetting its data. Try again when that finishes.";
 /// Why a launch that was under way stops short of starting the browser.
-pub const CANCELLED: &str = "launch cancelled: ShardBrowser is moving or resetting its data.";
+pub const CANCELLED: &str = "launch cancelled: ScBrowser is moving or resetting its data.";
 
 /// Launches between their first step and their browser being tracked.
 static LAUNCHING: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);

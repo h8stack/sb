@@ -38,15 +38,15 @@
     "playwright",
     "cdp"
   ],
-  "author": "ShardBrowser contributors",
+  "author": "ScBrowser contributors",
   "license": "MIT",
-  "homepage": "https://shardbrowser.com/sdk/node",
+  "homepage": "https://github.com/h8stack/sb/tree/main/sdks/node",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ProxyShard/ShardBrowser.git",
+    "url": "git+https://github.com/h8stack/sb.git",
     "directory": "sdks/node"
   },
-  "bugs": "https://github.com/ProxyShard/ShardBrowser/issues",
+  "bugs": "https://github.com/h8stack/sb/issues",
   "publishConfig": {
     "access": "public"
   },

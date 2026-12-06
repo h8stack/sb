@@ -11,7 +11,7 @@ type Mock = {
     calls: Record<string, number>;
     state: {
       profiles: Record<string, unknown>; proxies: unknown[]; bookmarks: unknown[]; automation: unknown[];
-      extensions: unknown[]; psKey: string; fingerprints: { builtin: boolean }[];
+      extensions: unknown[]; fingerprints: { builtin: boolean }[];
       tags?: unknown; folders?: unknown;
     };
   };
@@ -44,7 +44,7 @@ test("Delete all data counts what goes, asks twice, keeps a backup and starts ov
     folders: { registry: ["Empty1"], meta: { Empty1: { color: "green", icon: "cart" } } },
   }));
   const row = page.locator("[data-setting='delete-all-data']");
-  await expect(row).toContainText("Moves every profile, proxy and setting out of ShardBrowser into a backup folder. The browser engine stays installed.");
+  await expect(row).toContainText("Moves every profile, proxy and setting out of ScBrowser into a backup folder. The browser engine stays installed.");
   // No reset yet: no backup to show.
   await expect(page.locator("[data-setting='reset-backup']")).toHaveCount(0);
   const n = await counts(page);
@@ -56,7 +56,7 @@ test("Delete all data counts what goes, asks twice, keeps a backup and starts ov
   // The counts come from the plan the reset will be held to.
   for (const item of [
     `${n.profiles} profiles, with their cookies and browser data`, `${n.proxies} proxies`, `${n.extensions} extensions`,
-    `${n.bookmarks} bookmarks`, `${n.projects} automation projects`, "Settings and your ShardX API key",
+    `${n.bookmarks} bookmarks`, `${n.projects} automation projects`, "Settings",
   ]) {
     await expect(warn.getByRole("listitem").filter({ hasText: item })).toHaveCount(1);
   }
@@ -90,7 +90,7 @@ test("Delete all data counts what goes, asks twice, keeps a backup and starts ov
   // The end says where the old data is, and waits for Restart.
   await expect(whole).toHaveAttribute("data-deleting-all", "done", { timeout: 10_000 });
   await expect(whole.locator("[data-delete-all-backup]")).toHaveText(`Your old data is kept in ${BACKUP}. Delete that folder when you no longer need it.`);
-  const restart = whole.getByRole("button", { name: "Restart ShardBrowser" });
+  const restart = whole.getByRole("button", { name: "Restart ScBrowser" });
   await expect(restart).toBeFocused();
 
   const reloaded = page.waitForEvent("load", { timeout: 15_000 });
@@ -103,12 +103,12 @@ test("Delete all data counts what goes, asks twice, keeps a backup and starts ov
     const s = (window as unknown as Mock).__shardxMock.state;
     return {
       profiles: Object.keys(s.profiles).length, proxies: s.proxies.length, bookmarks: s.bookmarks.length,
-      projects: s.automation.length, psKey: s.psKey, imported: s.fingerprints.filter((f) => !f.builtin).length,
+      projects: s.automation.length, imported: s.fingerprints.filter((f) => !f.builtin).length,
       library: s.fingerprints.length, marker: localStorage.getItem("shardx.e2eMarker"), other: localStorage.getItem("elsewhere.keep"),
       tags: s.tags ?? null, folders: s.folders ?? null,
     };
   });
-  expect(after).toMatchObject({ profiles: 0, proxies: 0, bookmarks: 0, projects: 0, psKey: "", imported: 0, marker: null, other: "1", tags: null, folders: null });
+  expect(after).toMatchObject({ profiles: 0, proxies: 0, bookmarks: 0, projects: 0, imported: 0, marker: null, other: "1", tags: null, folders: null });
   expect(after.library).toBeGreaterThan(0);
 
   // Settings > Storage now has a quiet way to the backup.
@@ -268,7 +268,7 @@ async function corrupt(page: Page) {
     const m = (window as unknown as { __shardxMock: { state: Record<string, unknown>; save: () => void } }).__shardxMock;
     m.state.resetPending = {
       journal: notes, backups: [], moved: 0, total: 0, missing: [],
-      error: `ShardBrowser can’t read its notes on the reset (${notes}): expected value at line 1 column 3`,
+      error: `ScBrowser can’t read its notes on the reset (${notes}): expected value at line 1 column 3`,
     };
     m.save();
   }, NOTES);
@@ -280,7 +280,7 @@ async function corrupt(page: Page) {
 
 test("notes that can't be read still name their file and offer a way out", async ({ page }) => {
   const screen = await corrupt(page);
-  await expect(screen).toContainText("ShardBrowser can’t read its notes on this reset.");
+  await expect(screen).toContainText("ScBrowser can’t read its notes on this reset.");
   await expect(screen.locator("[data-reset-pending-notes]")).toHaveText(`Its notes are in ${NOTES}.`);
   await expect(screen).toContainText("When you’ve put back what you need (RECOVERY.txt lists it), choose “Set these notes aside”.");
   await expect(screen.getByRole("button", { name: "Show folder" })).toBeVisible();
