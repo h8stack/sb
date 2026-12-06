@@ -133,9 +133,10 @@ engine, unless a bullet says otherwise.
 * **Fingerprint library:** the current ShardBrowser adapter ships a
   220-profile starter library. Other engines may use their own generator or
   preset format.
-* **Proxy manager:** SOCKS5, HTTP and HTTPS; bulk paste import; per-proxy TCP
-  and UDP checks; geo lookup; assignment to a profile by id or inline at
-  launch. The proxy provider is independent of the launcher.
+* **Proxy manager:** SOCKS5, HTTP and HTTPS; bulk paste import; per-proxy TCP,
+  UDP and TLS checks; geo lookup; assignment to a profile by id or inline at
+  launch. The proxy provider is independent of the launcher. An engine that
+  ships proxy CA roots can verify the proxy's certificate before launch.
 * **Geo consistency:** timezone, locale and geolocation can be resolved from
   the proxy exit country. The current ShardBrowser adapter applies these to
   the Chromium profile; a Camoufox adapter will pass them to `geoip`/identity
@@ -145,8 +146,8 @@ engine, unless a bullet says otherwise.
   open on one computer at a time.
 * **Synchronised windows:** one window drives a group while every other window
   repeats the action with its own motor profile.
-* **Automation:** visual projects, recording, run history, a fleet view and
-  WASM modules. Engine-specific steps are capability-gated.
+* **Automation:** visual projects, recording, scheduled runs, run history, a
+  fleet view and WASM modules. Engine-specific steps are capability-gated.
 * **Human input engine:** clicks and keystrokes go through the browser's own
   input path rather than synthetic DOM events. Availability depends on the
   engine adapter.
@@ -171,8 +172,11 @@ Download the build for your OS from [Releases](../../releases). Current release
 artifacts still use the `ShardBrowser-Launcher` name; that is the compatibility
 name for this launcher.
 
-* **macOS:** the current builds are signed with an Apple Developer ID and
-  notarized.
+* **macOS:** current builds are **unsigned** and not notarized. Gatekeeper
+  blocks the first launch; open **System Settings → Privacy & Security** and
+  choose **Open Anyway**, or run
+  `xattr -dr com.apple.quarantine "/Applications/ShardBrowser Launcher.app"`.
+  The published `.dmg` targets Apple Silicon (`aarch64`) only.
 * **Windows:** builds are not Authenticode-signed, so SmartScreen may show
   *"Windows protected your PC"*. Choose **More info → Run anyway**.
 * **Linux:** for `.AppImage`, run

@@ -8,6 +8,8 @@
     "en:palette.trafficEditResponse.responseheaders.hint",
     "en:palette.trafficFulfill.responseheaders.hint",
     "en:palette.trafficSetHeaders.headers.hint",
+    "en:settings.humanTypeKeyHelp",
+    "en:settings.humanTypeKeyTitle",
     "en:settings.trayHelp",
     "en:sidebar.apiNameOther",
     "en:sidebar.apiOnLabel"

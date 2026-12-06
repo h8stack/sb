@@ -1,7 +1,7 @@
 {
   "name": "shardx-launcher",
   "private": true,
-  "version": "2.1.6",
+  "version": "2.1.8",
   "description": "A local-first desktop launcher for isolated browser profiles, proxies and automation across pluggable anti-detect engines.",
   "type": "module",
   "scripts": {
